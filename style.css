@@ -1,0 +1,7317 @@
+/* =================================
+   WEDDING WEBSITE DESIGN SYSTEM
+================================= */
+
+:root {
+  /* Main Colours */
+  --ivory: #f7efe3;
+  --champagne: #e8d2b6;
+  --burgundy: #762c3d;
+  --antique-gold: #c99b70;
+  --dusty-rose: #d9b7ad;
+  --sage: #a4a88c;
+
+  /* Background */
+  --main-background: #f3e5dc;
+
+  /* Typography */
+  --heading-font: "Playfair Display", serif;
+  --body-font: "Cormorant Garamond", serif;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Website Base */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+    background:
+        linear-gradient(
+            135deg,
+            #f8eee8 0%,
+            #f0dfd5 35%,
+            #f7eae1 65%,
+            #ead8c5 100%
+        );
+
+    background-attachment: fixed;
+    color: var(--burgundy);
+    font-family: var(--body-font);
+    overflow-x: hidden;
+}
+
+/* =================================
+   OPENING INVITATION SCREEN
+================================= */
+
+.opening-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(217, 183, 173, 0.55),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(201, 155, 112, 0.35),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #f8e8e5,
+      #f5e9df,
+      #ead8c5
+    );
+}
+
+.invitation-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 55px 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: #fbf6ee;
+  border: 1px solid #c99b70;
+  outline: 5px solid rgba(201, 155, 112, 0.18);
+  outline-offset: 5px;
+  box-shadow: 0 15px 45px rgba(80, 40, 40, 0.12);
+}
+
+.top-decoration,
+.bottom-decoration {
+  color: #c99b70;
+  font-size: 35px;
+}
+
+.invitation-label {
+  margin-top: 18px;
+  color: #762c3d;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.welcome-heading {
+  margin-top: 20px;
+  font-family: var(--heading-font);
+  font-size: clamp(30px, 6vw, 43px);
+  font-weight: 500;
+  color: #762c3d;
+}
+
+.invitation-subtitle {
+  margin: 15px auto 35px;
+  max-width: 300px;
+  color: #92705f;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 240px;
+  height: 155px;
+  margin: 0 auto 28px;
+  position: relative;
+  perspective: 800px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #d9b7ad;
+  border: 1px solid #c99b70;
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 85%;
+  height: 125px;
+  left: 7.5%;
+  top: 10px;
+  z-index: 2;
+  padding: 20px 5px;
+  background: #fffdf8;
+  color: #762c3d;
+}
+
+.envelope-letter span {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.envelope-letter h2 {
+  font-family: var(--heading-font);
+  font-size: 19px;
+  margin: 10px 0;
+}
+
+.envelope-letter p {
+  font-size: 12px;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #c99b70;
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+  transform-origin: top;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #d9b7ad;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  border-bottom: 1px solid #c99b70;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #762c3d;
+  color: #f7efe3;
+  border: 2px solid #c99b70;
+  transition: opacity 0.3s;
+}
+
+/* OPEN BUTTON */
+
+.open-button {
+  padding: 14px 32px;
+  border: 1px solid #c99b70;
+  background: #762c3d;
+  color: #f7efe3;
+  font-family: var(--body-font);
+  font-size: 17px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.open-button:hover {
+  background: #5d2030;
+  transform: translateY(-2px);
+}
+
+/* REVEALED COUPLE NAMES */
+
+.couple-reveal {
+  display: none;
+  margin-top: 28px;
+  animation: revealNames 1s ease forwards;
+}
+
+.couple-reveal.show {
+  display: block;
+}
+
+.couple-reveal > p:first-child {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a77b57;
+}
+
+.couple-reveal h2 {
+  font-family: var(--heading-font);
+  color: #762c3d;
+  font-size: 32px;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+.and-text {
+  display: block;
+  color: #c99b70;
+  font-family: var(--heading-font);
+  font-size: 28px;
+  margin: 5px;
+}
+
+.blessing-text {
+  margin-top: 18px;
+  color: #92705f;
+  font-size: 17px;
+}
+
+.invitation-card.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.invitation-card.opened .envelope-letter {
+  transform: translateY(-65px);
+}
+
+.invitation-card.opened .envelope-seal {
+  opacity: 0;
+}
+
+.invitation-card.opened .envelope {
+  margin-bottom: 15px;
+}
+
+.invitation-card.opened .open-button {
+  display: none;
+}
+
+.bottom-decoration {
+  margin-top: 30px;
+}
+
+@keyframes revealNames {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+  .invitation-card {
+    padding: 40px 18px;
+  }
+
+  .welcome-heading {
+    font-size: 32px;
+  }
+
+  .envelope {
+    width: 220px;
+  }
+}
+
+/* =================================
+   PREMIUM ROYAL OPENING UPGRADE
+================================= */
+
+/* Elegant Background */
+.opening-screen {
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(201, 155, 112, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(118, 44, 61, 0.08),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #f8f1e8, #efe0d2, #f8f1e8);
+}
+
+/* Premium Invitation Card */
+.invitation-card {
+  max-width: 540px;
+  background: linear-gradient(
+    rgba(255, 253, 248, 0.96),
+    rgba(250, 244, 235, 0.98)
+  );
+  border: 1px solid #c6a078;
+  outline: 1px solid rgba(198, 160, 120, 0.45);
+  outline-offset: 9px;
+  box-shadow:
+    0 20px 60px rgba(75, 35, 40, 0.13),
+    inset 0 0 35px rgba(201, 155, 112, 0.07);
+}
+
+/* Heading */
+.welcome-heading {
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 15px rgba(118, 44, 61, 0.08);
+}
+
+/* Elegant Subtitle */
+.invitation-subtitle {
+  color: #947967;
+  letter-spacing: 0.3px;
+}
+
+/* Envelope Upgrade */
+.envelope {
+  filter: drop-shadow(0 12px 12px rgba(80, 40, 40, 0.13));
+}
+
+/* Envelope Back */
+.envelope-back {
+  background: linear-gradient(145deg, #ead6c8, #d8b5a9);
+  border: 1px solid #c6a078;
+}
+
+/* Envelope Flap */
+.envelope-flap {
+  background: linear-gradient(135deg, #d9b58d, #c99b70, #e5c9a5);
+}
+
+/* Envelope Front */
+.envelope-front {
+  background: linear-gradient(145deg, #e5c8bd, #d5aea4);
+}
+
+/* Golden Envelope Border */
+.envelope-front {
+  border-bottom: 1px solid #c6a078;
+}
+
+/* Wax Seal */
+.envelope-seal {
+  background: linear-gradient(135deg, #85384b, #652333);
+  border: 2px solid #d5b17d;
+  box-shadow: 0 3px 10px rgba(70, 20, 30, 0.2);
+}
+
+/* Open Invitation Button */
+.open-button {
+  padding: 15px 38px;
+  background: linear-gradient(135deg, #85384b, #682536);
+  border: 1px solid #c6a078;
+  box-shadow: 0 5px 18px rgba(100, 35, 50, 0.16);
+  letter-spacing: 1.5px;
+}
+
+.open-button:hover {
+  background: linear-gradient(135deg, #682536, #4e1929);
+  box-shadow: 0 8px 22px rgba(100, 35, 50, 0.22);
+}
+
+/* Bottom Ornament */
+.bottom-decoration {
+  color: #b58b60;
+  opacity: 0.9;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 480px) {
+  .invitation-card {
+    outline-offset: 5px;
+  }
+}
+
+/* Better letter movement */
+
+.envelope-letter {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap {
+  transition: transform 1s ease-in-out;
+}
+
+/* Better opened layout */
+
+.invitation-card.opened .envelope-letter {
+  transform: translateY(-85px);
+}
+
+.invitation-card.opened .envelope {
+  margin-bottom: 25px;
+}
+
+.couple-reveal {
+  margin-top: 35px;
+}
+
+/* OPENING CARD HEIGHT ADJUSTMENT */
+
+.invitation-card {
+  min-height: 0;
+  padding-top: 40px;
+  padding-bottom: 35px;
+}
+
+.bottom-decoration {
+  margin-top: 20px;
+}
+
+/* ROYAL DOUBLE BORDER FRAME */
+
+.invitation-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(198, 160, 120, 0.55);
+  pointer-events: none;
+}
+
+/* =================================
+   SECTION 2 — BRIDE & GROOM
+================================= */
+
+.couple-section {
+  position: relative;
+  padding: 100px 25px;
+  background: linear-gradient(180deg, #f7efe3, #f3e5d8, #f7efe3);
+  text-align: center;
+}
+
+.couple-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section-label {
+  color: #a77b57;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.section-heading {
+  font-family: var(--heading-font);
+  color: var(--burgundy);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+}
+
+.decorative-divider {
+  margin: 22px auto;
+  color: var(--antique-gold);
+  font-size: 25px;
+}
+
+.couple-intro {
+  max-width: 450px;
+  margin: auto;
+  color: #92705f;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.couple-profiles {
+  justify-content: center;
+}
+
+.person-card {
+  width: 300px;
+  text-align: center;
+}
+
+.miniature-placeholder {
+  width: 260px;
+  height: 300px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--antique-gold);
+  outline: 1px solid rgba(201, 155, 112, 0.35);
+  outline-offset: 7px;
+  background: linear-gradient(145deg, #ead6c8, #fbf6ee);
+  color: #92705f;
+  font-size: 17px;
+}
+
+.person-role {
+  margin-top: 35px;
+  color: #a77b57;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.person-name {
+  margin-top: 12px;
+  color: var(--burgundy);
+  font-family: var(--heading-font);
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.person-ornament {
+  margin-top: 15px;
+  color: var(--antique-gold);
+  font-size: 25px;
+}
+
+.couple-ampersand {
+  color: var(--antique-gold);
+  font-family: var(--heading-font);
+  font-size: 55px;
+  font-style: italic;
+}
+
+.couple-footer {
+  margin-top: 65px;
+  color: #92705f;
+  font-family: var(--heading-font);
+  font-size: 25px;
+  font-style: italic;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+  .couple-section {
+    padding: 75px 20px;
+  }
+
+  .couple-profiles {
+    flex-direction: column;
+    gap: 35px;
+  }
+
+  .couple-ampersand {
+    font-size: 42px;
+  }
+
+  .person-card {
+    width: 100%;
+  }
+
+  .miniature-placeholder {
+    width: 240px;
+    height: 270px;
+  }
+}
+
+/* VERTICAL BRIDE & GROOM LAYOUT */
+
+.couple-profiles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 65px;
+  margin-top: 65px;
+}
+
+.person-card {
+  width: 100%;
+  max-width: 450px;
+}
+
+.miniature-placeholder {
+  width: 280px;
+  height: 340px;
+}
+
+.person-description {
+  max-width: 350px;
+  margin: 15px auto 0;
+  color: #92705f;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.profile-divider {
+  color: var(--antique-gold);
+  font-size: 28px;
+}
+
+/* FAMILY DETAILS */
+
+.family-details {
+  margin-top: 25px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.family-details p {
+  color: #a77b57;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 15px;
+}
+
+.family-details h4 {
+  color: var(--burgundy);
+  font-family: var(--heading-font);
+  font-size: 19px;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.family-details span {
+  display: block;
+  color: var(--antique-gold);
+  font-size: 17px;
+}
+
+.family-divider {
+  color: var(--antique-gold);
+  margin: 18px 0;
+  font-size: 20px;
+}
+
+/* =================================
+   SECTION 3 - SAVE THE DATE
+================================= */
+
+.save-date-section {
+  padding: 100px 20px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #f7efe3,
+    #ead9c8,
+    #f7efe3
+  );
+}
+
+.save-date-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.save-date-names {
+  margin-top: 35px;
+  font-family: var(--heading-font);
+  font-size: clamp(25px, 4vw, 38px);
+  color: var(--burgundy);
+}
+
+.save-date-names span {
+  color: var(--antique-gold);
+  font-style: italic;
+}
+
+.wedding-date {
+  margin-top: 20px;
+  font-family: var(--heading-font);
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 500;
+  color: var(--burgundy);
+}
+
+.countdown-heading {
+  margin-top: 55px;
+  color: #a77b57;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.countdown-box {
+  width: 125px;
+  padding: 25px 10px;
+  border: 1px solid var(--antique-gold);
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.countdown-box span {
+  display: block;
+  font-family: var(--heading-font);
+  font-size: 38px;
+  color: var(--burgundy);
+}
+
+.countdown-box p {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #92705f;
+}
+
+/* SCRATCH CARD */
+
+.scratch-card-area {
+  margin: 100px auto 0;
+  max-width: 500px;
+}
+
+.scratch-heading {
+  color: #a77b57;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.scratch-instruction {
+  margin-top: 12px;
+  color: #92705f;
+  font-size: 18px;
+}
+
+.scratch-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 250px;
+  margin: 30px auto 0;
+  border: 1px solid var(--antique-gold);
+  overflow: hidden;
+  background: #fffaf3;
+}
+
+.scratch-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  color: var(--burgundy);
+}
+
+.scratch-message span {
+  color: #a77b57;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.scratch-message h3 {
+  margin: 15px 0;
+  font-family: var(--heading-font);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.scratch-message p {
+  max-width: 300px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+#scratchCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+  .save-date-section {
+    padding: 75px 18px;
+  }
+
+  .countdown {
+    gap: 12px;
+  }
+
+  .countdown-box {
+    width: 105px;
+    padding: 20px 8px;
+  }
+
+  .countdown-box span {
+    font-size: 30px;
+  }
+
+  .scratch-card {
+    height: 230px;
+  }
+}
+
+.scratch-date {
+  margin: 12px 0;
+  padding: 10px 20px;
+  border-top: 1px solid var(--antique-gold);
+  border-bottom: 1px solid var(--antique-gold);
+}
+
+.scratch-date span {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.scratch-date h2 {
+  margin-top: 5px;
+  font-family: var(--heading-font);
+  font-size: 25px;
+  font-weight: 500;
+  color: var(--burgundy);
+}
+
+.scratch-and {
+  color: var(--antique-gold);
+  font-family: var(--heading-font);
+  font-size: 20px;
+}
+
+/* =================================
+   SECTION 4: 
+   
+================================= */
+
+.functions-section {
+    background:
+    radial-gradient(
+        ellipse at 5% 50%,
+        rgba(217, 183, 173, 0.35),
+        transparent 50%
+    ),
+    radial-gradient(
+        ellipse at 95% 50%,
+        rgba(201, 155, 112, 0.22),
+        transparent 50%
+    ),
+    linear-gradient(
+        135deg,
+        #f8eee7,
+        #f3e4dc,
+        #f8efe5
+    );
+
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.functions-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.section-subtitle {
+    color: var(--antique-gold);
+    font-family: var(--body-font);
+    font-size: 18px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 48px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: #6d5a52;
+    font-family: var(--body-font);
+    font-size: 21px;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 55px;
+}
+
+/* FUNCTIONS — ELEGANT GOLD DIVIDER */
+
+.function-card {
+    background: rgba(255, 255, 255, 0.55);
+    padding: 35px 25px;
+    margin: 25px auto;
+    max-width: 650px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(80, 40, 40, 0.07);
+}
+
+.function-card h3 {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.function-card p {
+    color: #6d5a52;
+    font-family: var(--body-font);
+    font-size: 20px;
+    line-height: 1.5;
+    margin: 6px 0;
+}
+
+.function-card a {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--burgundy);
+    font-family: var(--body-font);
+    font-size: 19px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--antique-gold);
+    padding-bottom: 4px;
+}
+
+.function-card a:hover {
+    color: var(--antique-gold);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .functions-section {
+        padding: 70px 6%;
+    }
+
+    .section-title {
+        font-size: 36px;
+    }
+
+    .section-description {
+        font-size: 18px;
+    }
+
+    .function-card {
+        padding: 28px 18px;
+    }
+
+    .function-card h3 {
+        font-size: 25px;
+    }
+
+    .function-card p {
+        font-size: 18px;
+    }
+}
+
+/* =================================
+   SECTION 5: FAMILY & LOVED ONES
+================================= */
+.family-section{
+background:
+    radial-gradient(
+        ellipse at 10% 40%,
+        rgba(217, 183, 173, 0.32),
+        transparent 50%
+    ),
+    radial-gradient(
+        ellipse at 90% 60%,
+        rgba(201, 155, 112, 0.25),
+        transparent 50%
+    ),
+    linear-gradient(
+        135deg,
+        #f7e9e3,
+        #f4e8dc,
+        #efe0d2
+    );
+}
+
+/* =================================
+FAMILY SECTION — ROYAL DESIGN
+================================= */
+
+.family-container {
+max-width: 1050px;
+margin: auto;
+}
+
+/* Individual Family Cards */
+
+.family-card {
+position: relative;
+max-width: 720px;
+margin: 45px auto;
+padding: 45px 35px;
+
+background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(247, 239, 227, 0.92)
+);
+
+border: 1px solid rgba(201, 155, 112, 0.55);
+border-radius: 3px;
+
+box-shadow:
+    0 12px 30px rgba(80, 40, 40, 0.07);
+
+text-align: center;
+overflow: hidden;
+
+transition: all 0.4s ease;
+
+}
+
+/* Elegant Gold Top Line */
+
+.family-card::before {
+content: "";
+position: absolute;
+top: 0;
+left: 15%;
+width: 70%;
+height: 2px;
+
+background: linear-gradient(
+    to right,
+    transparent,
+    var(--antique-gold),
+    transparent
+);
+
+}
+
+/* Decorative Corner */
+
+.family-card::after {
+content: "✧";
+position: absolute;
+top: 15px;
+right: 20px;
+
+color: var(--antique-gold);
+font-size: 23px;
+
+}
+
+/* Card Heading */
+
+.family-card h3 {
+color: var(--burgundy);
+font-family: var(--heading-font);
+font-size: 31px;
+font-weight: 500;
+letter-spacing: 0.5px;
+
+margin-bottom: 22px;
+
+}
+
+/* Names */
+
+.family-card p {
+color: #6d5a52;
+font-family: var(--body-font);
+font-size: 21px;
+line-height: 1.8;
+margin: 5px 0;
+}
+
+/* Hover Effect */
+
+.family-card:hover {
+transform: translateY(-6px);
+
+box-shadow:
+    0 18px 38px rgba(80, 40, 40, 0.12);
+
+border-color: var(--antique-gold);
+
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+.family-section {
+    padding: 70px 6%;
+}
+
+.family-card {
+    padding: 38px 20px;
+    margin: 30px auto;
+}
+
+.family-card h3 {
+    font-size: 26px;
+}
+
+.family-card p {
+    font-size: 18px;
+}
+
+}
+
+/* =================================
+   SECTION 6: RSVP
+================================= */
+
+.rsvp-section {
+    background:
+    radial-gradient(
+        ellipse at 10% 20%,
+        rgba(217, 183, 173, 0.35),
+        transparent 50%
+    ),
+    radial-gradient(
+        ellipse at 90% 80%,
+        rgba(201, 155, 112, 0.28),
+        transparent 50%
+    ),
+    linear-gradient(
+        135deg,
+        #f8eee7,
+        #f1e2d7,
+        #f7efe3
+    );
+}
+
+.rsvp-container {
+    max-width: 750px;
+    margin: auto;
+}
+
+.rsvp-message {
+    color: #6d5a52;
+    font-family: var(--body-font);
+    font-size: 22px;
+    margin: 30px 0 20px;
+}
+
+.rsvp-name {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.rsvp-phone {
+    display: inline-block;
+    color: var(--burgundy);
+    font-family: var(--body-font);
+    font-size: 24px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--antique-gold);
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.rsvp-phone:hover {
+    color: var(--antique-gold);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .rsvp-section {
+        padding: 80px 6%;
+    }
+
+    .rsvp-message {
+        font-size: 19px;
+    }
+
+    .rsvp-name {
+        font-size: 25px;
+    }
+
+    .rsvp-phone {
+        font-size: 21px;
+    }
+}
+
+.invitation-subtitle {
+    display: block;
+    position: relative;
+    z-index: 6;
+    margin: 15px auto 110px !important;
+    max-width: 300px;
+    line-height: 1.6;
+}
+
+.envelope {
+    position: relative;
+    z-index: 1;
+    margin: 0 auto 35px !important;
+    transform: none !important;
+}
+
+@media (max-width: 480px) {
+    .invitation-subtitle {
+        margin-bottom: 90px !important;
+    }
+}
+
+/* =================================
+   SECTION 2 — PREMIUM PROFILE DESIGN
+================================= */
+
+.couple-section {
+    padding: 110px 25px;
+    background: linear-gradient(
+        180deg,
+        #f8f1e8,
+        #f1e2d5,
+        #f8f1e8
+    );
+}
+
+.couple-container {
+    max-width: 950px;
+}
+
+.couple-intro {
+    max-width: 520px;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+.couple-profiles {
+    gap: 65px;
+    margin-top: 75px;
+}
+
+.person-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 25px;
+    background: rgba(255, 253, 248, 0.75);
+    border: 1px solid rgba(198, 160, 120, 0.65);
+    outline: 1px solid rgba(198, 160, 120, 0.25);
+    outline-offset: 5px;
+    box-shadow: 0 12px 35px rgba(80, 40, 40, 0.08);
+}
+
+.miniature-placeholder {
+    width: 280px;
+    height: 340px;
+    background: linear-gradient(
+        145deg,
+        #ead6c8,
+        #fbf6ee,
+        #e8d2b6
+    );
+    border: 1px solid #c6a078;
+    box-shadow: 0 8px 22px rgba(80, 40, 40, 0.08);
+}
+
+.person-role {
+    margin-top: 35px;
+    letter-spacing: 4px;
+}
+
+.person-name {
+    font-size: 36px;
+    margin-top: 14px;
+}
+
+.person-description {
+    line-height: 1.8;
+}
+
+.family-details {
+    margin-top: 28px;
+}
+
+.family-details h4 {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.couple-ampersand {
+    font-size: 48px;
+}
+
+@media (max-width: 600px) {
+    .person-card {
+        padding: 28px 15px;
+    }
+
+    .miniature-placeholder {
+        width: 240px;
+        height: 290px;
+    }
+
+    .person-name {
+        font-size: 30px;
+    }
+}
+
+.countdown-box span {
+    font-size: 42px;
+    color: var(--burgundy);
+}
+
+.countdown-box p {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+    .countdown-box {
+        width: 115px;
+        padding: 22px 8px;
+    }
+
+    .countdown-box span {
+        font-size: 34px;
+    }
+}
+
+/* =================================
+   PREMIUM SCRATCH CARD DESIGN
+================================= */
+
+.scratch-card-area {
+    max-width: 550px;
+    margin: 110px auto 0;
+}
+
+.scratch-heading {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--burgundy);
+}
+
+.scratch-instruction {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.scratch-card {
+    max-width: 450px;
+    height: 280px;
+    margin: 35px auto 0;
+    background: #fffaf3;
+    border: 2px solid var(--antique-gold);
+    outline: 1px solid rgba(201, 155, 112, 0.35);
+    outline-offset: 6px;
+    box-shadow: 0 15px 35px rgba(80, 40, 40, 0.12);
+}
+
+.scratch-message {
+    padding: 30px;
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #f7efe3
+    );
+}
+
+.scratch-message h3 {
+    font-size: 34px;
+    color: var(--burgundy);
+}
+
+.scratch-message p {
+    line-height: 1.8;
+}
+
+.scratch-date {
+    border-top: 1px solid var(--antique-gold);
+    border-bottom: 1px solid var(--antique-gold);
+}
+
+@media (max-width: 600px) {
+    .scratch-card {
+        height: 250px;
+    }
+
+    .scratch-message h3 {
+        font-size: 28px;
+    }
+}
+
+/* =================================
+   SECTION 4 — ROYAL FUNCTION CARDS
+================================= */
+
+background:
+    radial-gradient(
+        ellipse at 10% 30%,
+        rgba(217, 183, 173, 0.22),
+        transparent 55%
+    ),
+    linear-gradient(
+        135deg,
+        #f9f2e9,
+        #f3e5d9,
+        #f8eee4
+    );
+
+.functions-container {
+    max-width: 1050px;
+}
+
+.section-subtitle {
+    color: #a77b57;
+    letter-spacing: 5px;
+}
+
+.section-title {
+    font-size: clamp(36px, 5vw, 50px);
+    margin-bottom: 22px;
+}
+
+.section-description {
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.function-card {
+    position: relative;
+    max-width: 680px;
+    padding: 40px 30px;
+    margin: 35px auto;
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #f8efe5
+    );
+    border: 1px solid #c6a078;
+    border-radius: 2px;
+    outline: 1px solid rgba(198, 160, 120, 0.25);
+    outline-offset: 5px;
+    box-shadow: 0 12px 30px rgba(80, 40, 40, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* PREMIUM FUNCTION CARD HOVER */
+
+.function-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 16px 38px rgba(80, 40, 40, 0.13),
+        0 0 12px rgba(201, 155, 112, 0.12);
+
+    border-color: var(--antique-gold);
+}
+
+.function-card h3 {
+    font-size: 32px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.function-card p {
+    line-height: 1.7;
+}
+
+.function-card a {
+    margin-top: 22px;
+    padding-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.function-card a:hover {
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+    .functions-section {
+        padding: 80px 7%;
+    }
+
+    .function-card {
+        padding: 32px 20px;
+        margin: 30px auto;
+    }
+
+    .function-card h3 {
+        font-size: 27px;
+    }
+}
+
+/* =================================
+   SECTION 5 — ROYAL FAMILY DESIGN
+================================= */
+
+.family-section {
+    padding: 110px 8%;
+    background: linear-gradient(
+        180deg,
+        #ead8c5,
+        #f5eadd,
+        #ead8c5
+    );
+}
+
+.family-container {
+    max-width: 1000px;
+}
+
+.family-card {
+    position: relative;
+    max-width: 720px;
+    margin: 35px auto;
+    padding: 40px 30px;
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #f8efe5
+    );
+    border: 1px solid #c6a078;
+    outline: 1px solid rgba(198, 160, 120, 0.3);
+    outline-offset: 5px;
+    border-radius: 2px;
+    box-shadow: 0 12px 30px rgba(80, 40, 40, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.family-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(80, 40, 40, 0.13);
+}
+
+.family-card h3 {
+    font-family: var(--heading-font);
+    color: var(--burgundy);
+    font-size: 32px;
+    font-weight: 500;
+    margin-bottom: 22px;
+}
+
+.family-card p {
+    color: #806657;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .family-section {
+        padding: 80px 7%;
+    }
+
+    .family-card {
+        padding: 32px 20px;
+        margin: 30px auto;
+    }
+
+    .family-card h3 {
+        font-size: 27px;
+    }
+
+    .family-card p {
+        font-size: 19px;
+    }
+}
+
+/* =================================
+   SECTION 6 — ROYAL RSVP DESIGN
+================================= */
+
+.rsvp-section {
+    padding: 120px 8%;
+    background: linear-gradient(
+        180deg,
+        #f7efe3,
+        #efe0d2,
+        #f7efe3
+    );
+}
+
+.rsvp-container {
+    max-width: 750px;
+    padding: 55px 35px;
+    margin: auto;
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #f8efe5
+    );
+    border: 1px solid #c6a078;
+    outline: 1px solid rgba(198, 160, 120, 0.3);
+    outline-offset: 6px;
+    box-shadow: 0 15px 40px rgba(80, 40, 40, 0.09);
+}
+
+.rsvp-message {
+    font-size: 23px;
+    line-height: 1.8;
+    color: #806657;
+}
+
+.rsvp-name {
+    font-size: 34px;
+    margin-top: 25px;
+    color: var(--burgundy);
+}
+
+.rsvp-phone {
+    margin-top: 10px;
+    padding-bottom: 6px;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+.rsvp-phone:hover {
+    color: var(--antique-gold);
+}
+
+@media (max-width: 600px) {
+    .rsvp-section {
+        padding: 85px 7%;
+    }
+
+    .rsvp-container {
+        padding: 40px 20px;
+    }
+
+    .rsvp-message {
+        font-size: 19px;
+    }
+
+    .rsvp-name {
+        font-size: 28px;
+    }
+
+    .rsvp-phone {
+        font-size: 22px;
+    }
+}
+
+/* =================================
+   ROYAL DECORATIVE CARD DETAILS
+================================= */
+
+.person-card,
+.function-card,
+.family-card,
+.rsvp-container {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Elegant Inner Gold Border */
+
+.person-card::before,
+.function-card::before,
+.family-card::before,
+.rsvp-container::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(198, 160, 120, 0.4);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Small Royal Ornament */
+
+.person-card::after,
+.function-card::after,
+.family-card::after,
+.rsvp-container::after {
+    content: "✧";
+    position: absolute;
+    top: 13px;
+    right: 19px;
+    color: #c99b70;
+    font-size: 21px;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Keep Card Content Above Inner Border */
+
+.person-card > *,
+.function-card > *,
+.family-card > *,
+.rsvp-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* =================================
+   ROYAL ORNAMENTAL DIVIDERS
+================================= */
+
+/* Main Section Divider */
+
+.decorative-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 28px auto;
+    color: var(--antique-gold);
+    font-size: 27px;
+}
+
+.decorative-divider::before,
+.decorative-divider::after {
+    content: "";
+    width: 85px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c99b70
+    );
+}
+
+.decorative-divider::after {
+    background: linear-gradient(
+        90deg,
+        #c99b70,
+        transparent
+    );
+}
+
+/* Bride & Groom Divider */
+
+.profile-divider,
+.family-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--antique-gold);
+}
+
+.profile-divider::before,
+.profile-divider::after,
+.family-divider::before,
+.family-divider::after {
+    content: "";
+    width: 55px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c99b70,
+        transparent
+    );
+}
+
+.profile-divider {
+    font-size: 30px;
+}
+
+.family-divider {
+    font-size: 23px;
+}
+
+/* =================================
+   ROYAL FLORAL CORNER DECORATIONS
+================================= */
+
+.couple-section,
+.save-date-section,
+.functions-section,
+.family-section,
+.rsvp-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Floral Motifs */
+
+.couple-section::before,
+.save-date-section::before,
+.functions-section::before,
+.family-section::before,
+.rsvp-section::before {
+    content: "❦";
+    position: absolute;
+    top: 30px;
+    left: 35px;
+    color: #b58b60;
+    font-size: 55px;
+    opacity: 0.28;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.couple-section::after,
+.save-date-section::after,
+.functions-section::after,
+.family-section::after,
+.rsvp-section::after {
+    content: "❦";
+    position: absolute;
+    bottom: 30px;
+    right: 35px;
+    color: #b58b60;
+    font-size: 55px;
+    opacity: 0.28;
+    transform: rotate(180deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep Section Content Above Decorations */
+
+.couple-container,
+.save-date-container,
+.functions-container,
+.family-container,
+.rsvp-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Mobile Adjustment */
+
+@media (max-width: 600px) {
+    .couple-section::before,
+    .save-date-section::before,
+    .functions-section::before,
+    .family-section::before,
+    .rsvp-section::before {
+        font-size: 38px;
+        top: 15px;
+        left: 12px;
+    }
+
+    .couple-section::after,
+    .save-date-section::after,
+    .functions-section::after,
+    .family-section::after,
+    .rsvp-section::after {
+        font-size: 38px;
+        bottom: 15px;
+        right: 12px;
+    }
+}
+
+.invitation-card {
+    border: 1px solid #c6a078;
+    outline: 1px solid rgba(198, 160, 120, 0.45);
+    outline-offset: 9px;
+
+    background-image:
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70),
+        linear-gradient(#c99b70, #c99b70);
+
+    background-repeat: no-repeat;
+
+    background-size:
+        38px 1px,
+        1px 38px,
+        38px 1px,
+        1px 38px,
+        38px 1px,
+        1px 38px,
+        38px 1px,
+        1px 38px;
+
+    background-position:
+        22px 22px,
+        22px 22px,
+        calc(100% - 22px) 22px,
+        calc(100% - 22px) 22px,
+        22px calc(100% - 22px),
+        22px calc(100% - 22px),
+        calc(100% - 22px) calc(100% - 22px),
+        calc(100% - 22px) calc(100% - 22px);
+}
+
+/* =================================
+   LUXURY SATIN ENVELOPE DESIGN
+================================= */
+
+/* Envelope Back */
+
+.envelope-back {
+    background: linear-gradient(
+        135deg,
+        #eedccd,
+        #d9b5a8,
+        #ead4c3
+    );
+    border: 1px solid #bd9569;
+    box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.25);
+}
+
+/* Envelope Flap */
+
+.envelope-flap {
+    background: linear-gradient(
+        135deg,
+        #e8c99f,
+        #bd9360,
+        #e8c99f
+    );
+}
+
+/* Envelope Front */
+
+.envelope-front {
+    background: linear-gradient(
+        145deg,
+        #ead0c4,
+        #d5aa9e,
+        #e8cfc0
+    );
+    border-bottom: 2px solid #bd9569;
+}
+
+/* Invitation Letter */
+
+.envelope-letter {
+    background: linear-gradient(
+        145deg,
+        #fffefa,
+        #f8eee0
+    );
+    border: 1px solid #d9bd96;
+    box-shadow: 0 4px 12px rgba(80, 40, 40, 0.12);
+}
+
+/* Premium Wax Seal */
+
+.envelope-seal {
+    background: radial-gradient(
+        circle at 35% 30%,
+        #a34d5e,
+        #762c3d,
+        #501b2b
+    );
+    border: 2px solid #e5c48e;
+    box-shadow:
+        0 3px 8px rgba(60, 20, 30, 0.25),
+        inset 0 0 5px rgba(255, 255, 255, 0.15);
+}
+
+/* =================================
+   ROYAL MARBLE BACKGROUND TEXTURE
+================================= */
+
+.couple-section {
+    background:
+        radial-gradient(
+            ellipse at 5% 10%,
+            rgba(201, 155, 112, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 95% 90%,
+            rgba(118, 44, 61, 0.07),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #fbf5ed,
+            #f0e2d5,
+            #fbf5ed
+        );
+}
+
+.save-date-section {
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(201, 155, 112, 0.17),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 10% 85%,
+            rgba(118, 44, 61, 0.06),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f0e6,
+            #ead9c8,
+            #f8f0e6
+        );
+}
+
+.functions-section {
+    background:
+        radial-gradient(
+            ellipse at 0% 50%,
+            rgba(201, 155, 112, 0.15),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #fbf5ed,
+            #f1e4d8,
+            #fbf5ed
+        );
+}
+
+.family-section {
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 255, 255, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(118, 44, 61, 0.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #ead8c5,
+            #f5eadd,
+            #ead8c5
+        );
+}
+
+.rsvp-section {
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(201, 155, 112, 0.18),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #f8f0e6,
+            #efe0d2,
+            #f8f0e6
+        );
+}
+
+/* =================================
+   ROYAL HEADING ORNAMENTS
+================================= */
+
+.section-subtitle {
+    color: #a77b57;
+    font-size: 16px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    text-shadow: 0 2px 12px rgba(118, 44, 61, 0.07);
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+/* Golden Ornament Below Headings */
+
+.section-title::after {
+    content: "✧";
+    display: block;
+    margin: 15px auto 0;
+    color: var(--antique-gold);
+    font-size: 23px;
+    line-height: 1;
+}
+
+/* Bride & Groom Heading */
+
+.section-heading {
+    letter-spacing: 0.5px;
+    text-shadow: 0 3px 15px rgba(118, 44, 61, 0.08);
+}
+
+/* =================================
+   LUXURY WEDDING SCRATCH CARD
+================================= */
+
+.scratch-card {
+    position: relative;
+    border-radius: 3px;
+    border: 1px solid #bd9569;
+    box-shadow:
+        0 12px 30px rgba(80, 40, 40, 0.10),
+        inset 0 0 15px rgba(201, 155, 112, 0.08);
+}
+
+/* Inner Decorative Frame */
+
+.scratch-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(198, 160, 120, 0.55);
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Hidden Invitation Design */
+
+.scratch-message {
+    background: linear-gradient(
+        145deg,
+        #fffdf9,
+        #f7efe3,
+        #fffaf3
+    );
+    padding: 30px;
+    text-align: center;
+}
+
+.scratch-message span {
+    color: #a77b57;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.scratch-message h3 {
+    font-family: var(--heading-font);
+    font-size: 35px;
+    color: var(--burgundy);
+    letter-spacing: 0.5px;
+}
+
+.scratch-date {
+    padding: 12px 22px;
+}
+
+.scratch-date h2 {
+    font-size: 27px;
+    letter-spacing: 0.5px;
+}
+
+.scratch-and {
+    color: var(--antique-gold);
+    font-size: 24px;
+}
+
+/* Mobile Adjustment */
+
+@media (max-width: 600px) {
+    .scratch-message {
+        padding: 22px;
+    }
+
+    .scratch-message h3 {
+        font-size: 28px;
+    }
+
+    .scratch-date h2 {
+        font-size: 22px;
+    }
+}
+
+/* =================================
+   RSVP — ELEGANT CLOSING DETAIL
+================================= */
+
+.rsvp-message {
+    position: relative;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.rsvp-message::after {
+    content: "✧  ❧  ✧";
+    display: block;
+    margin: 22px auto 0;
+    color: var(--antique-gold);
+    font-size: 24px;
+    letter-spacing: 5px;
+}
+
+.rsvp-name {
+    letter-spacing: 0.5px;
+}
+
+.rsvp-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: none;
+}
+
+.rsvp-phone::before,
+.rsvp-phone::after {
+    content: "✧";
+    color: var(--antique-gold);
+    font-size: 20px;
+}
+
+.rsvp-phone:hover {
+    transform: translateY(-2px);
+}
+
+/* =================================
+   FINAL MOBILE RESPONSIVENESS
+================================= */
+
+@media (max-width: 700px) {
+
+    /* Bride & Groom */
+
+    .couple-section {
+        padding: 85px 18px;
+    }
+
+    .couple-profiles {
+        gap: 50px;
+        margin-top: 55px;
+    }
+
+    .person-card {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .miniature-placeholder {
+        width: min(240px, 85vw);
+        height: 290px;
+    }
+
+    .person-name {
+        font-size: 30px;
+    }
+
+    .couple-footer {
+        font-size: 22px;
+    }
+
+    /* Section Headings */
+
+    .section-title {
+        font-size: clamp(32px, 8vw, 40px);
+    }
+
+    .section-heading {
+        font-size: clamp(30px, 8vw, 40px);
+    }
+
+    /* Wedding Functions */
+
+    .functions-section,
+    .family-section {
+        padding: 80px 7%;
+    }
+
+    .function-card,
+    .family-card {
+        width: 100%;
+        padding: 32px 20px;
+    }
+
+    /* Save the Date */
+
+    .save-date-section {
+        padding: 80px 16px;
+    }
+
+    .countdown {
+        gap: 12px;
+    }
+
+    .countdown-box {
+        width: 105px;
+    }
+
+    /* Scratch Card */
+
+    .scratch-card {
+        width: 100%;
+        max-width: 450px;
+        height: 250px;
+    }
+
+    /* RSVP */
+
+    .rsvp-section {
+        padding: 85px 7%;
+    }
+
+    .rsvp-container {
+        width: 100%;
+        padding: 40px 20px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .countdown-box {
+        width: 95px;
+        padding: 18px 5px;
+    }
+
+    .function-card h3,
+    .family-card h3 {
+        font-size: 24px;
+    }
+
+    .scratch-message h3 {
+        font-size: 25px;
+    }
+}
+
+/* =================================
+   ROYAL WEDDING NAVIGATION
+================================= */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(251, 246, 238, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(198, 160, 120, 0.35);
+    border-bottom: 1px solid rgba(198, 160, 120, 0.55);
+    box-shadow: 0 5px 18px rgba(80, 40, 40, 0.06);
+}
+
+.nav-inner {
+    max-width: 1200px;
+    min-height: 75px;
+    margin: auto;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.nav-brand {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #806657;
+    font-family: var(--body-font);
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--antique-gold);
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 700px) {
+
+    .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 15px;
+    }
+
+    .nav-brand {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 25px;
+        overflow-x: auto;
+        padding: 5px 2px 10px;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 16px;
+    }
+}
+
+/* JEEVEE SIGNATURE BRANDING */
+
+.nav-brand {
+    font-family: "Great Vibes", cursive;
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #762c3d;
+    text-decoration: none;
+    text-shadow: 0 2px 12px rgba(201, 155, 112, 0.2);
+    transition: color 0.3s ease;
+}
+
+.nav-brand:hover {
+    color: #c99b70;
+}
+
+@media (max-width: 700px) {
+    .nav-brand {
+        font-size: 42px;
+    }
+}
+
+/* =================================
+   SMOOTH NAVIGATION OFFSET
+================================= */
+
+#couple,
+#save-date,
+#functions,
+#family,
+#rsvp {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 700px) {
+    #couple,
+    #save-date,
+    #functions,
+    #family,
+    #rsvp {
+        scroll-margin-top: 125px;
+    }
+}
+
+/* =================================
+   WEDDING FUNCTION ICONS
+================================= */
+
+.function-card h3::before {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--antique-gold);
+}
+
+/* Pallav & Sat Son */
+.function-card:nth-of-type(1) h3::before {
+    content: "❀";
+}
+
+/* Pujya Behrana Sahib */
+.function-card:nth-of-type(2) h3::before {
+    content: "ॐ";
+}
+
+/* Sangeet */
+.function-card:nth-of-type(3) h3::before {
+    content: "♫";
+}
+
+/* Journey */
+.function-card:nth-of-type(4) h3::before {
+    content: "🚌";
+}
+
+/* Reception */
+.function-card:nth-of-type(5) h3::before {
+    content: "✧";
+}
+
+/* Anant Bandhan */
+.function-card:nth-of-type(6) h3::before {
+    content: "∞";
+}
+
+/* =================================
+   ROYAL FUNCTION ICON MEDALLIONS
+================================= */
+
+.function-card h3::before {
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 20px;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #ead8c5
+    );
+
+    color: var(--burgundy);
+    font-size: 29px;
+
+    box-shadow: 0 5px 15px rgba(80, 40, 40, 0.08);
+}
+
+@media (max-width: 600px) {
+    .function-card h3::before {
+        width: 54px;
+        height: 54px;
+        font-size: 25px;
+    }
+}
+
+/* =================================
+   FUNCTION DETAILS STYLING
+================================= */
+
+/* Date, Time & Venue Rows */
+
+.function-card p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* Date Icon */
+
+.function-card p:nth-of-type(1)::before {
+    content: "▦";
+}
+
+/* Time Icon */
+
+.function-card p:nth-of-type(2)::before {
+    content: "◷";
+}
+
+/* Venue Icon */
+
+.function-card p:nth-of-type(3)::before {
+    content: "⌖";
+}
+
+/* Icon Appearance */
+
+.function-card p::before {
+    flex: 0 0 20px;
+    color: var(--antique-gold);
+    font-size: 21px;
+    text-align: center;
+}
+
+/* Location Link */
+
+.function-card a {
+    margin-top: 25px;
+    padding: 8px 20px;
+    border: 1px solid var(--antique-gold);
+    background: rgba(201, 155, 112, 0.07);
+    transition: 0.3s ease;
+}
+
+.function-card a:hover {
+    background: var(--burgundy);
+    color: var(--ivory);
+    border-color: var(--burgundy);
+}
+
+/* =================================
+   FAMILY CARD DECORATIVE ICONS
+================================= */
+
+.family-card h3::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #ead8c5
+    );
+
+    color: var(--burgundy);
+    font-size: 27px;
+    line-height: 1;
+}
+
+/* Special Request */
+.family-card:nth-of-type(1) h3::before {
+    content: "❦";
+}
+
+/* Pillars of Strength */
+.family-card:nth-of-type(2) h3::before {
+    content: "✧";
+}
+
+/* Maternal Side */
+.family-card:nth-of-type(3) h3::before {
+    content: "❀";
+}
+
+/* Our Crazy Crew */
+.family-card:nth-of-type(4) h3::before {
+    content: "♛";
+}
+
+@media (max-width: 600px) {
+    .family-card h3::before {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+}
+
+/* =================================
+   FAMILY CARDS — TYPOGRAPHY POLISH
+================================= */
+
+.family-card {
+    padding: 45px 35px;
+    text-align: center;
+}
+
+.family-card h3 {
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+}
+
+.family-card p {
+    font-size: 22px;
+    line-height: 1.8;
+    color: #806657;
+}
+
+/* Separate Multiple Family Entries */
+
+.family-card p + p {
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .family-card {
+        padding: 35px 22px;
+    }
+
+    .family-card p {
+        font-size: 19px;
+    }
+}
+
+/* =================================
+   NAVIGATION LINK ANIMATION
+================================= */
+
+.nav-links a {
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--antique-gold);
+    transition: width 0.35s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:focus-visible {
+    outline: 2px solid var(--antique-gold);
+    outline-offset: 5px;
+}
+
+.nav-brand {
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nav-brand:hover {
+    transform: scale(1.06);
+}
+
+/* =================================
+   RSVP CONTACT MEDALLION
+================================= */
+
+.rsvp-name::before {
+    content: "✆";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf8,
+        #ead8c5
+    );
+
+    color: var(--burgundy);
+    font-size: 25px;
+}
+
+.rsvp-name {
+    line-height: 1.5;
+}
+
+/* =================================
+   SCRATCH CARD — CONTENT FIT FIX
+================================= */
+
+.scratch-message {
+    padding: 18px 28px;
+    justify-content: center;
+    gap: 3px;
+    overflow: hidden;
+}
+
+/* Top and Bottom Text */
+
+.scratch-message > span:first-child,
+.scratch-message > span:last-child {
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+/* Invitation Heading */
+
+.scratch-message h3 {
+    font-size: 27px;
+    margin: 5px 0;
+    line-height: 1.15;
+}
+
+/* Couple Names */
+
+.scratch-message p {
+    font-size: 15px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* Ampersand */
+
+.scratch-and {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* Wedding Date */
+
+.scratch-date {
+    margin: 5px 0;
+    padding: 5px 15px;
+}
+
+.scratch-date span {
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+.scratch-date h2 {
+    font-size: 21px;
+    margin-top: 3px;
+    line-height: 1.2;
+}
+
+/* =================================
+   SCRATCH CARD — REFINED TYPOGRAPHY
+================================= */
+
+.scratch-card {
+    height: 300px;
+}
+
+.scratch-message {
+    padding: 18px 25px;
+    justify-content: center;
+    gap: 4px;
+    overflow: hidden;
+}
+
+/* Top & Bottom Text */
+
+.scratch-message > span:first-child,
+.scratch-message > span:last-child {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    line-height: 1.3;
+}
+
+/* Main Heading */
+
+.scratch-message h3 {
+    font-size: 32px;
+    margin: 6px 0;
+    line-height: 1.2;
+}
+
+/* Couple Names */
+
+.scratch-message p {
+    font-size: 18px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* Ampersand */
+
+.scratch-and {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+/* Date Box */
+
+.scratch-date {
+    margin: 7px 0;
+    padding: 7px 18px;
+}
+
+.scratch-date span {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.scratch-date h2 {
+    font-size: 24px;
+    margin-top: 4px;
+    line-height: 1.3;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .scratch-card {
+        height: 280px;
+    }
+
+    .scratch-message h3 {
+        font-size: 29px;
+    }
+
+    .scratch-message p {
+        font-size: 17px;
+    }
+
+    .scratch-date h2 {
+        font-size: 22px;
+    }
+}
+
+/* =================================
+   JEEVEE SIGNATURE FOOTER
+================================= */
+
+.site-footer {
+    position: relative;
+    padding: 65px 20px 50px;
+    text-align: center;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #ead8c5,
+        #fbf5ed,
+        #ead8c5
+    );
+
+    border-top: 1px solid var(--antique-gold);
+}
+
+/* Top Ornament */
+
+.footer-ornament {
+    color: var(--antique-gold);
+    font-size: 28px;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+}
+
+/* Jeevee Signature */
+
+.footer-brand {
+    font-family: "Great Vibes", cursive;
+    font-size: 65px;
+    font-weight: 400;
+    color: var(--burgundy);
+    margin: 5px 0 15px;
+}
+
+/* Couple Names */
+
+.footer-couple {
+    font-family: var(--heading-font);
+    font-size: 21px;
+    color: #806657;
+}
+
+.footer-couple span {
+    color: var(--antique-gold);
+    font-style: italic;
+    margin: 0 6px;
+}
+
+/* Golden Divider */
+
+.footer-divider {
+    width: 110px;
+    height: 1px;
+    margin: 22px auto;
+    background: var(--antique-gold);
+}
+
+/* Wedding Date */
+
+.footer-date {
+    font-family: var(--heading-font);
+    font-size: 19px;
+    color: var(--burgundy);
+    letter-spacing: 2px;
+}
+
+/* Closing Blessing */
+
+.footer-blessing {
+    margin-top: 12px;
+    color: #92705f;
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 50px 18px 40px;
+    }
+
+    .footer-brand {
+        font-size: 55px;
+    }
+
+    .footer-couple {
+        font-size: 18px;
+    }
+
+    .footer-blessing {
+        font-size: 15px;
+    }
+}
+
+/* BRIDE MINIATURE IMAGE */
+
+.miniature-placeholder {
+    padding: 0;
+    overflow: hidden;
+}
+
+.miniature-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* WEDDING FUNCTION IMAGES */
+
+.function-image {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid var(--antique-gold);
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+    .function-image {
+        height: 190px;
+    }
+}
+
+/* =================================
+   SAT SON — ROYAL BACKGROUND CARD
+================================= */
+
+.satson-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding: 0;
+    margin: 40px auto;
+    overflow: hidden;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Full Background Image */
+
+.satson-card .function-card-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.satson-card .function-card-background img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    opacity: 0.82;
+}
+
+/* Champagne Overlay */
+
+.satson-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(247, 239, 227, 0.20);
+    pointer-events: none;
+}
+
+/* Text Panel */
+
+.satson-card .function-card-content {
+    position: relative;
+    z-index: 3;
+
+    width: 82%;
+    padding: 28px 18px;
+    text-align: center;
+
+    background: rgba(255, 253, 248, 0.86);
+
+    border: 1px solid var(--antique-gold);
+
+    outline: 1px solid rgba(201, 155, 112, 0.35);
+    outline-offset: 5px;
+
+    box-shadow: 0 10px 30px rgba(80, 40, 40, 0.10);
+
+    backdrop-filter: blur(3px);
+}
+
+/* Function Heading */
+
+/* =================================
+   BEHRANA — ROYAL BACKGROUND CARD
+================================= */
+
+.behrana-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding: 0;
+    margin: 40px auto;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 6px;
+}
+
+/* Background Image */
+
+.behrana-card .function-card-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.behrana-card .function-card-background img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    opacity: 0.88;
+}
+
+/* Soft Champagne Overlay */
+
+.behrana-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(247, 239, 227, 0.12);
+    pointer-events: none;
+}
+
+/* Transparent Text */
+
+.behrana-card .function-card-content {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    padding: 30px 15px;
+
+    text-align: center;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* Remove Extra Heading Icon */
+
+.behrana-card .function-card-content h3::before {
+    display: none;
+    content: none;
+}
+
+/* Heading */
+
+.behrana-card .function-card-content h3 {
+    color: var(--burgundy);
+    font-size: 32px;
+    line-height: 1.4;
+    margin-bottom: 22px;
+}
+
+/* Details */
+
+.behrana-card .function-card-content p {
+    color: #762c3d;
+    font-size: 19px;
+    font-weight: 600;
+    justify-content: center;
+}
+
+/* Location Button */
+
+.behrana-card .function-card-content a {
+    background: var(--burgundy);
+    color: var(--ivory);
+    border: 1px solid var(--antique-gold);
+    border-radius: 30px;
+    padding: 10px 24px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .behrana-card {
+        max-width: 390px;
+    }
+
+    .behrana-card .function-card-content h3 {
+        font-size: 27px;
+    }
+
+    .behrana-card .function-card-content p {
+        font-size: 17px;
+    }
+}
+
+/* =================================
+   SANGEET — ROYAL BACKGROUND CARD
+================================= */
+
+.sangeet-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding: 0;
+    margin: 40px auto;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 6px;
+}
+
+/* Background Image */
+
+.sangeet-card .function-card-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.sangeet-card .function-card-background img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    opacity: 0.88;
+}
+
+/* Champagne Overlay */
+
+.sangeet-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(247, 239, 227, 0.12);
+    pointer-events: none;
+}
+
+/* Transparent Text */
+
+.sangeet-card .function-card-content {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    padding: 30px 15px;
+
+    text-align: center;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* Remove Heading Icon */
+
+.sangeet-card .function-card-content h3::before {
+    display: none;
+    content: none;
+}
+
+/* Heading */
+
+.sangeet-card .function-card-content h3 {
+    color: var(--burgundy);
+    font-size: 34px;
+    line-height: 1.4;
+    margin-bottom: 22px;
+}
+
+/* Details */
+
+.sangeet-card .function-card-content p {
+    color: #762c3d;
+    font-size: 19px;
+    font-weight: 600;
+    justify-content: center;
+}
+
+/* Location Button */
+
+.sangeet-card .function-card-content a {
+    background: var(--burgundy);
+    color: var(--ivory);
+    border: 1px solid var(--antique-gold);
+    border-radius: 30px;
+    padding: 10px 24px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .sangeet-card {
+        max-width: 390px;
+    }
+
+    .sangeet-card .function-card-content h3 {
+        font-size: 28px;
+    }
+
+    .sangeet-card .function-card-content p {
+        font-size: 17px;
+    }
+}
+
+/* SANGEET — BOTTOM TEXT PLACEMENT */
+
+.sangeet-card .function-card-background::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 40%,
+        rgba(247, 239, 227, 0.20) 50%,
+        rgba(247, 239, 227, 0.88) 75%,
+        rgba(247, 239, 227, 0.97) 100%
+    );
+}
+
+/* Remove duplicate heading */
+
+.sangeet-card .function-card-content h3 {
+    display: none;
+}
+
+/* Move details to bottom */
+
+.sangeet-card .function-card-content {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94%;
+    padding: 15px 10px 8px;
+}
+
+/* Details */
+
+.sangeet-card .function-card-content p {
+    color: #762c3d;
+    font-size: 19px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+    margin: 8px 0;
+}
+
+/* Location Button */
+
+.sangeet-card .function-card-content a {
+    margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+    .sangeet-card .function-card-content p {
+        font-size: 17px;
+    }
+}
+
+/* =================================
+   JOURNEY — ROYAL BUS CARD
+================================= */
+
+/* =================================
+   RECEPTION — ROYAL BACKGROUND CARD
+================================= */
+
+.reception-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding: 0;
+    margin: 40px auto;
+    overflow: hidden;
+
+    display: flex;
+    border: 1px solid var(--antique-gold);
+    border-radius: 6px;
+}
+
+/* Background Image */
+
+.reception-card .function-card-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.reception-card .function-card-background img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+/* Bottom Champagne Gradient */
+
+.reception-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 48%,
+        rgba(247, 239, 227, 0.25) 60%,
+        rgba(247, 239, 227, 0.88) 76%,
+        rgba(247, 239, 227, 0.97) 100%
+    );
+}
+
+/* Content Position */
+
+.reception-card .function-card-content {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 94%;
+    padding: 15px 10px 5px;
+
+    z-index: 3;
+    text-align: center;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* Remove Extra Icon */
+
+.reception-card .function-card-content h3::before {
+    display: none;
+    content: none;
+}
+
+/* Heading */
+
+.reception-card .function-card-content h3 {
+    color: var(--burgundy);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Details */
+
+.reception-card .function-card-content p {
+    color: #762c3d;
+    font-size: 18px;
+    font-weight: 600;
+    justify-content: center;
+    margin: 7px 0;
+}
+
+/* Location Button */
+
+.reception-card .function-card-content a {
+    margin-top: 12px;
+    background: var(--burgundy);
+    color: var(--ivory);
+    border: 1px solid var(--antique-gold);
+    border-radius: 30px;
+    padding: 9px 22px;
+}
+
+/* Remove Extra Card Decorations */
+
+.reception-card::after {
+    display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .reception-card {
+        max-width: 390px;
+    }
+
+    .reception-card .function-card-content h3 {
+        font-size: 24px;
+    }
+
+    .reception-card .function-card-content p {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   RECEPTION — GRAND BURGUNDY DESIGN
+================================= */
+
+/* Preserve Original Image */
+
+.reception-card .function-card-background img {
+    opacity: 1;
+}
+
+/* Burgundy Bottom Gradient */
+
+.reception-card .function-card-background::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 42%,
+        rgba(75, 18, 37, 0.12) 52%,
+        rgba(75, 18, 37, 0.72) 76%,
+        rgba(75, 18, 37, 0.96) 100%
+    );
+}
+
+/* Text Placement */
+
+.reception-card .function-card-content {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94%;
+    padding: 15px 10px 8px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    z-index: 3;
+    text-align: center;
+}
+
+/* Heading */
+
+.reception-card .function-card-content h3 {
+    display: block;
+    color: #fff5e9;
+    font-size: 30px;
+    margin-bottom: 12px;
+
+    text-shadow: 0 2px 8px rgba(40, 0, 15, 0.5);
+}
+
+/* Details */
+
+.reception-card .function-card-content p {
+    color: #fff1df;
+    font-size: 18px;
+    font-weight: 600;
+    justify-content: center;
+    margin: 7px 0;
+
+    text-shadow: 0 1px 5px rgba(40, 0, 15, 0.5);
+}
+
+/* Champagne Gold Button */
+
+.reception-card .function-card-content a {
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+
+    padding: 10px 24px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .reception-card .function-card-content h3 {
+        font-size: 24px;
+    }
+
+    .reception-card .function-card-content p {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   JOURNEY — GRAND BURGUNDY DESIGN
+================================= */
+
+.journey-card .function-card-background img {
+    opacity: 1;
+}
+
+.journey-card .function-card-background::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 42%,
+        rgba(75, 18, 37, 0.12) 52%,
+        rgba(75, 18, 37, 0.78) 78%,
+        rgba(75, 18, 37, 0.97) 100%
+    );
+}
+
+.journey-card .function-card-content {
+    position: absolute;
+    top: auto;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 94%;
+    height: auto;
+    padding: 12px 10px 8px;
+
+    display: block;
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    text-align: center;
+    z-index: 3;
+}
+
+.journey-card .function-card-content h3 {
+    color: #fff5e9;
+    font-size: 27px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* TEXT VISIBILITY */
+
+.journey-card .function-card-content p {
+    color: #fff1df;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 5px 0;
+    justify-content: center;
+}
+
+.journey-card .function-card-content a {
+    position: static;
+    transform: none;
+    display: inline-block;
+    margin-top: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+    padding: 9px 22px;
+}
+
+
+/* =================================
+   SANGEET — GRAND BURGUNDY DESIGN
+================================= */
+
+.sangeet-card .function-card-background img {
+    opacity: 1;
+}
+
+.sangeet-card .function-card-background::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 42%,
+        rgba(75, 18, 37, 0.12) 52%,
+        rgba(75, 18, 37, 0.78) 78%,
+        rgba(75, 18, 37, 0.97) 100%
+    );
+}
+
+.sangeet-card .function-card-content {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 94%;
+    padding: 12px 10px 8px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    text-align: center;
+    z-index: 3;
+}
+
+/* Preserve original illuminated Sangeet heading */
+
+.sangeet-card .function-card-content h3 {
+    display: none;
+}
+
+.sangeet-card .function-card-content p {
+    color: #fff1df;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 7px 0;
+    justify-content: center;
+}
+
+.sangeet-card .function-card-content a {
+    display: inline-block;
+    margin-top: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+    padding: 10px 24px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .journey-card .function-card-content h3 {
+        font-size: 19px;
+    }
+
+    .journey-card .function-card-content p,
+    .sangeet-card .function-card-content p {
+        font-size: 14px;
+    }
+
+    .journey-card .function-card-content a,
+    .sangeet-card .function-card-content a {
+        padding: 7px 17px;
+        font-size: 13px;
+    }
+}
+
+/* =================================
+   SAT SON — GRAND BURGUNDY DESIGN
+================================= */
+
+/* Preserve Original Image */
+
+.satson-card .function-card-background img {
+    opacity: 1;
+}
+
+/* Burgundy Gradient */
+
+.satson-card .function-card-background::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 42%,
+        rgba(75, 18, 37, 0.12) 52%,
+        rgba(75, 18, 37, 0.78) 78%,
+        rgba(75, 18, 37, 0.97) 100%
+    );
+}
+
+/* Text Placement */
+
+.satson-card .function-card-content {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+
+    width: 94%;
+    padding: 12px 10px 8px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    text-align: center;
+    z-index: 3;
+}
+
+/* Remove Extra Icon */
+
+.satson-card .function-card-content h3::before {
+    display: none;
+    content: none;
+}
+
+/* Heading */
+
+.satson-card .function-card-content h3 {
+    color: #fff5e9;
+    font-size: 31px;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(40, 0, 15, 0.5);
+}
+
+/* Details */
+
+.satson-card .function-card-content p {
+    color: #fff1df;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 7px 0;
+    justify-content: center;
+    text-shadow: 0 1px 5px rgba(40, 0, 15, 0.5);
+}
+
+/* Champagne-Gold Button */
+
+.satson-card .function-card-content a {
+    display: inline-block;
+    margin-top: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+    padding: 10px 24px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .satson-card .function-card-content h3 {
+        font-size: 25px;
+    }
+
+    .satson-card .function-card-content p {
+        font-size: 15px;
+    }
+
+    .satson-card .function-card-content a {
+        font-size: 13px;
+        padding: 8px 18px;
+    }
+}
+
+/* SAT SON — ELEGANT ORIGINAL DESIGN */
+
+.satson-card .function-card-background::after {
+    background: transparent;
+}
+
+.satson-card .function-card-content {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+    padding: 15px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    text-align: center;
+}
+
+/* Heading */
+
+.satson-card .function-card-content h3 {
+    color: #762c3d;
+    font-size: 32px;
+    margin-bottom: 18px;
+    text-shadow: none;
+}
+
+/* Details */
+
+.satson-card .function-card-content p {
+    color: #762c3d;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 10px 0;
+    text-shadow: none;
+    justify-content: center;
+}
+
+/* Button */
+
+.satson-card .function-card-content a {
+    background: #762c3d;
+    color: #fff5e9;
+    border: 1px solid #c99b70;
+    border-radius: 30px;
+    margin-top: 15px;
+    padding: 10px 24px;
+}
+
+@media (max-width: 600px) {
+    .satson-card .function-card-content h3 {
+        font-size: 25px;
+    }
+
+    .satson-card .function-card-content p {
+        font-size: 15px;
+    }
+}
+
+/* =================================
+   PHERE — ROYAL MANDAP CARD
+================================= */
+
+.phere-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    padding: 0;
+    margin: 40px auto;
+    overflow: hidden;
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 6px;
+}
+
+/* Background Image */
+
+.phere-card .function-card-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.phere-card .function-card-background img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 1;
+}
+
+/* No Heavy Overlay */
+
+.phere-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(75, 18, 37, 0.18) 55%,
+        rgba(75, 18, 37, 0.65) 75%,
+        rgba(75, 18, 37, 0.96) 100%
+    );
+}
+
+/* Text Placement */
+
+.phere-card .function-card-content {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+
+    width: 94%;
+    padding: 12px 10px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    z-index: 3;
+    text-align: center;
+}
+
+/* Remove Extra Icon */
+
+.phere-card .function-card-content h3::before {
+    display: none;
+    content: none;
+}
+
+/* Heading */
+
+.phere-card .function-card-content h3 {
+    color: #762c3d;
+    font-size: 29px;
+    margin-bottom: 10px;
+
+    text-shadow: 0 1px 4px rgba(255,255,255,0.9);
+}
+
+/* Details */
+
+.phere-card .function-card-content p {
+    color: #762c3d;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 6px 0;
+    justify-content: center;
+
+    text-shadow: 0 1px 4px rgba(255,255,255,0.9);
+}
+
+/* Location Button */
+
+.phere-card .function-card-content a {
+    display: inline-block;
+    margin-top: 10px;
+
+    background: #762c3d;
+    color: #fff5e9;
+
+    border: 1px solid #c99b70;
+    border-radius: 30px;
+    padding: 9px 22px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .phere-card {
+        max-width: 390px;
+    }
+
+    .phere-card .function-card-content h3 {
+        font-size: 23px;
+    }
+
+    .phere-card .function-card-content p {
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   PHERE — GRAND BURGUNDY DESIGN
+================================= */
+
+.phere-card .function-card-background img {
+    opacity: 1;
+}
+
+/* Soft Burgundy Bottom Gradient */
+
+.phere-card .function-card-background::after {
+    background: linear-gradient(
+        to bottom,
+        transparent 58%,
+        rgba(75, 18, 37, 0.12) 68%,
+        rgba(75, 18, 37, 0.78) 86%,
+        rgba(75, 18, 37, 0.96) 100%
+    );
+}
+
+/* Text Placement */
+
+.phere-card .function-card-content {
+    position: absolute;
+    bottom: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 96%;
+    padding: 8px 10px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    z-index: 3;
+    text-align: center;
+}
+
+/* Heading */
+
+.phere-card .function-card-content h3 {
+    color: #fff5e9;
+    font-size: 27px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 6px rgba(40, 0, 15, 0.5);
+}
+
+/* Date, Time & Venue */
+
+.phere-card .function-card-content p {
+    color: #fff1df;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 5px 0;
+    justify-content: center;
+    text-shadow: 0 1px 5px rgba(40, 0, 15, 0.5);
+}
+
+/* Champagne Gold Button */
+
+.phere-card .function-card-content a {
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+    padding: 9px 22px;
+    margin-top: 9px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .phere-card .function-card-content h3 {
+        font-size: 22px;
+    }
+
+    .phere-card .function-card-content p {
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   SAT SON & BEHRANA — GRAND DESIGN
+================================= */
+
+/* Preserve Original Images */
+
+.satson-card .function-card-background img,
+.behrana-card .function-card-background img {
+    opacity: 1;
+}
+
+/* Burgundy Gradient */
+
+.satson-card .function-card-background::after,
+.behrana-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 45%,
+        rgba(75, 18, 37, 0.18) 55%,
+        rgba(75, 18, 37, 0.65) 75%,
+        rgba(75, 18, 37, 0.96) 100%
+    );
+}
+
+/* Text Placement */
+
+.satson-card .function-card-content,
+.behrana-card .function-card-content {
+    position: absolute;
+    bottom: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 96%;
+    padding: 10px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+
+    z-index: 3;
+    text-align: center;
+}
+
+/* Remove Extra Icons */
+
+.satson-card .function-card-content h3::before,
+.behrana-card .function-card-content h3::before {
+    display: none;
+    content: none;
+}
+
+/* Headings */
+
+.satson-card .function-card-content h3,
+.behrana-card .function-card-content h3 {
+    color: #fff5e9;
+    font-size: 27px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 6px rgba(40, 0, 15, 0.5);
+}
+
+/* Details */
+
+.satson-card .function-card-content p,
+.behrana-card .function-card-content p {
+    color: #fff1df;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 5px 0;
+    justify-content: center;
+    text-shadow: 0 1px 5px rgba(40, 0, 15, 0.5);
+}
+
+/* Champagne-Gold Buttons */
+
+.satson-card .function-card-content a,
+.behrana-card .function-card-content a {
+    display: inline-block;
+    margin-top: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+    padding: 9px 22px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .satson-card .function-card-content h3,
+    .behrana-card .function-card-content h3 {
+        font-size: 22px;
+    }
+
+    .satson-card .function-card-content p,
+    .behrana-card .function-card-content p {
+        font-size: 14px;
+    }
+}
+
+/* =================================
+   GANESH JI — ROYAL WELCOME DESIGN
+================================= */
+
+.ganesh-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 22px;
+    position: relative;
+}
+
+/* Ganesh Ji Image Frame */
+
+.ganesh-image {
+    width: 95px;
+    height: 95px;
+
+    object-fit: contain;
+    padding: 9px;
+
+    border-radius: 50%;
+    border: 1px solid var(--antique-gold);
+
+    background: linear-gradient(
+        145deg,
+        #fffaf2,
+        #ead8c5
+    );
+
+    box-shadow:
+        0 0 0 5px rgba(201, 155, 112, 0.12),
+        0 5px 18px rgba(118, 44, 61, 0.12);
+
+    animation: ganeshGlow 3s ease-in-out infinite;
+}
+
+/* Sanskrit Blessing */
+
+.ganesh-blessing {
+    font-family: "Noto Serif Devanagari", serif;
+    color: var(--burgundy);
+
+    font-size: 17px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* Golden Glow Animation */
+
+@keyframes ganeshGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 0 5px rgba(201, 155, 112, 0.12),
+            0 5px 18px rgba(118, 44, 61, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 8px rgba(201, 155, 112, 0.18),
+            0 5px 25px rgba(118, 44, 61, 0.18);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .ganesh-image {
+        width: 78px;
+        height: 78px;
+    }
+
+    .ganesh-blessing {
+        font-size: 15px;
+    }
+
+    .ganesh-welcome {
+        margin: 10px auto 18px;
+    }
+}
+
+/* GANESH JI — SIZE REFINEMENT */
+
+.ganesh-image {
+    width: 115px;
+    height: 115px;
+}
+
+@media (max-width: 600px) {
+    .ganesh-image {
+        width: 92px;
+        height: 92px;
+    }
+}
+
+/* =================================
+   JEEVEE — ROYAL OPENING REFINEMENT
+================================= */
+
+/* Main Invitation Card */
+
+.invitation-card {
+    background: linear-gradient(
+        145deg,
+        #fffaf3,
+        #f7efe3,
+        #fdf8f0
+    );
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 4px;
+
+    box-shadow:
+        0 15px 45px rgba(80, 40, 40, 0.12),
+        inset 0 0 35px rgba(201, 155, 112, 0.06);
+
+    padding: 45px 28px;
+}
+
+/* Inner Golden Frame */
+
+.invitation-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+
+    border: 1px solid rgba(201, 155, 112, 0.48);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep Content Above Frame */
+
+.invitation-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ganesh Ji Spacing */
+
+.ganesh-welcome {
+    margin: 10px auto 22px;
+}
+
+/* Sanskrit Blessing */
+
+.ganesh-blessing {
+    color: var(--burgundy);
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    margin-top: 12px;
+}
+
+/* Invitation Label */
+
+.invitation-label {
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    color: var(--burgundy);
+    margin-top: 22px;
+}
+
+/* Main Heading */
+
+.welcome-heading {
+    font-size: clamp(32px, 6vw, 45px);
+    line-height: 1.2;
+    margin-top: 18px;
+    color: var(--burgundy);
+}
+
+/* Subtitle */
+
+.invitation-subtitle {
+    color: #92705f;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 15px auto 32px;
+}
+
+/* Envelope Polish */
+
+.envelope {
+    filter: drop-shadow(
+        0 8px 12px rgba(118, 44, 61, 0.12)
+    );
+}
+
+/* Open Button */
+
+.open-button {
+    border-radius: 2px;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 12px rgba(118, 44, 61, 0.12);
+}
+
+/* Couple Reveal */
+
+.couple-reveal h2 {
+    letter-spacing: 0.5px;
+}
+
+/* Bottom Decoration */
+
+.bottom-decoration {
+    color: var(--antique-gold);
+    font-size: 30px;
+    margin-top: 28px;
+}
+
+/* Mobile Refinement */
+
+@media (max-width: 600px) {
+
+    .invitation-card {
+        padding: 38px 22px;
+    }
+
+    .welcome-heading {
+        font-size: 32px;
+    }
+
+    .invitation-subtitle {
+        font-size: 15px;
+    }
+
+    .invitation-label {
+        letter-spacing: 2.5px;
+    }
+}
+
+/* =================================
+   WEDDING FUNCTIONS — FINAL POLISH
+================================= */
+
+/* All Function Cards */
+
+.satson-card,
+.behrana-card,
+.sangeet-card,
+.journey-card,
+.reception-card,
+.phere-card {
+    border: 1px solid var(--antique-gold);
+
+    box-shadow:
+        0 12px 30px rgba(80, 40, 40, 0.12),
+        0 2px 8px rgba(201, 155, 112, 0.10);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Elegant Hover Effect */
+
+.satson-card:hover,
+.behrana-card:hover,
+.sangeet-card:hover,
+.journey-card:hover,
+.reception-card:hover,
+.phere-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 38px rgba(80, 40, 40, 0.17),
+        0 4px 12px rgba(201, 155, 112, 0.18);
+}
+
+/* Mobile — Disable Hover Movement */
+
+@media (hover: none) {
+    .satson-card:hover,
+    .behrana-card:hover,
+    .sangeet-card:hover,
+    .journey-card:hover,
+    .reception-card:hover,
+    .phere-card:hover {
+        transform: none;
+    }
+}
+
+/* =================================
+   WEDDING FUNCTIONS — ROYAL HEADING
+================================= */
+
+/* Section Subtitle */
+
+.functions-section .section-subtitle {
+    color: var(--antique-gold);
+    font-family: var(--body-font);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+/* Main Heading */
+
+.functions-section .section-title {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: clamp(34px, 5vw, 48px);
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+/* Golden Decorative Divider */
+
+.functions-section .section-title::after {
+    content: "✧";
+    display: block;
+    color: var(--antique-gold);
+    font-size: 25px;
+    font-weight: 400;
+    margin: 12px auto 0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .functions-section .section-subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .functions-section .section-title {
+        font-size: 34px;
+    }
+}
+
+/* WEDDING FUNCTIONS — SPACING */
+
+.functions-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.functions-section .section-title {
+    margin-bottom: 35px;
+}
+
+.functions-section .function-card {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* WEDDING FUNCTIONS — BACKGROUND POLISH */
+
+.functions-section {
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(232, 210, 182, 0.32),
+            transparent 65%
+        ),
+        var(--main-background);
+}
+
+/* =================================
+   WEDDING FUNCTIONS — MOBILE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .functions-section {
+        padding: 70px 16px;
+    }
+
+    .functions-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Portrait Function Cards */
+
+    .satson-card,
+    .behrana-card,
+    .sangeet-card,
+    .reception-card,
+    .phere-card {
+        width: 100%;
+        max-width: 390px;
+        aspect-ratio: 2 / 3;
+        margin: 25px auto;
+        box-sizing: border-box;
+    }
+
+    /* Journey Landscape Card */
+
+    .journey-card {
+    aspect-ratio: auto;
+    min-height: 480px;
+    height: 480px;
+}
+
+    /* Headings */
+
+    .satson-card .function-card-content h3,
+    .behrana-card .function-card-content h3,
+    .reception-card .function-card-content h3,
+    .phere-card .function-card-content h3 {
+        font-size: 20px;
+    }
+
+    /* Details */
+
+    .satson-card .function-card-content p,
+    .behrana-card .function-card-content p,
+    .reception-card .function-card-content p,
+    .phere-card .function-card-content p {
+        font-size: 13px;
+    }
+
+    /* Buttons */
+
+    .satson-card .function-card-content a,
+    .behrana-card .function-card-content a,
+    .sangeet-card .function-card-content a,
+    .reception-card .function-card-content a,
+    .phere-card .function-card-content a {
+        font-size: 12px;
+        padding: 8px 17px;
+    }
+
+    /* Journey Details */
+
+    .journey-card .function-card-content h3 {
+        font-size: 17px;
+    }
+
+    .journey-card .function-card-content p {
+        font-size: 12px;
+    }
+
+    .journey-card .function-card-content a {
+        font-size: 12px;
+        padding: 7px 15px;
+    }
+}
+
+/* =================================
+   FAMILY — ROYAL WEDDING DESIGN
+================================= */
+
+.family-section {
+    padding: 100px 8%;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(232, 210, 182, 0.28),
+            transparent 65%
+        ),
+        var(--main-background);
+}
+
+.family-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Section Subtitle */
+
+.family-section .section-subtitle {
+    color: var(--antique-gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+/* Main Heading */
+
+.family-section .section-title {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: clamp(34px, 5vw, 46px);
+    font-weight: 500;
+    margin-bottom: 45px;
+}
+
+/* Family Cards */
+
+.family-card {
+    position: relative;
+    max-width: 650px;
+    margin: 28px auto;
+    padding: 32px 25px;
+
+    background: linear-gradient(
+        145deg,
+        #fffaf3,
+        #f7efe3
+    );
+
+    border: 1px solid var(--antique-gold);
+
+    outline: 1px solid rgba(201, 155, 112, 0.25);
+    outline-offset: 5px;
+
+    box-shadow:
+        0 10px 28px rgba(80, 40, 40, 0.07);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Small Golden Ornament */
+
+.family-card::before {
+    content: "✧";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    padding: 0 12px;
+    background: var(--main-background);
+
+    color: var(--antique-gold);
+    font-size: 23px;
+}
+
+/* Card Heading */
+
+.family-card h3 {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 27px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+/* Family Names */
+
+.family-card p {
+    color: #806657;
+    font-family: var(--body-font);
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+/* Hover Effect */
+
+.family-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 16px 35px rgba(80, 40, 40, 0.12);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .family-section {
+        padding: 70px 20px;
+    }
+
+    .family-card {
+        padding: 28px 16px;
+        margin: 25px auto;
+    }
+
+    .family-card h3 {
+        font-size: 24px;
+    }
+
+    .family-card p {
+        font-size: 15px;
+    }
+
+}
+
+/* =================================
+   RSVP — ROYAL WEDDING DESIGN
+================================= */
+
+.rsvp-section {
+    padding: 100px 20px;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(232, 210, 182, 0.35),
+            transparent 65%
+        ),
+        var(--main-background);
+}
+
+.rsvp-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 45px 30px;
+
+    background: linear-gradient(
+        145deg,
+        #fffaf3,
+        #f7efe3
+    );
+
+    border: 1px solid var(--antique-gold);
+    outline: 2px solid rgba(201, 155, 112, 0.20);
+    outline-offset: 6px;
+
+    box-shadow: 0 12px 35px rgba(80, 40, 40, 0.09);
+}
+
+/* Subtitle */
+
+.rsvp-section .section-subtitle {
+    color: var(--antique-gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* RSVP Heading */
+
+.rsvp-section .section-title {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 48px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* Decorative Divider */
+
+.rsvp-section .section-title::after {
+    content: "✧";
+    display: block;
+    color: var(--antique-gold);
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+/* Message */
+
+.rsvp-message {
+    color: #92705f;
+    font-family: var(--body-font);
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 20px auto;
+}
+
+/* Contact Name */
+
+.rsvp-name {
+    color: var(--burgundy);
+    font-family: var(--heading-font);
+    font-size: 27px;
+    font-weight: 500;
+    margin: 25px 0 15px;
+}
+
+/* Phone Button */
+
+.rsvp-phone {
+    display: inline-block;
+    padding: 12px 30px;
+
+    background: var(--burgundy);
+    color: var(--ivory);
+
+    border: 1px solid var(--antique-gold);
+    border-radius: 30px;
+
+    font-family: var(--body-font);
+    font-size: 18px;
+    text-decoration: none;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.rsvp-phone:hover {
+    background: #5d2030;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(118, 44, 61, 0.18);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .rsvp-section {
+        padding: 70px 20px;
+    }
+
+    .rsvp-container {
+        padding: 35px 18px;
+    }
+
+    .rsvp-section .section-title {
+        font-size: 40px;
+    }
+
+    .rsvp-name {
+        font-size: 23px;
+    }
+
+    .rsvp-message {
+        font-size: 15px;
+    }
+
+    .rsvp-phone {
+        font-size: 16px;
+        padding: 11px 25px;
+    }
+}
+
+/* =================================
+   JEEVEE — ROYAL FOOTER
+================================= */
+
+.site-footer {
+    position: relative;
+    padding: 65px 20px 55px;
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #5d2030,
+        #762c3d,
+        #4b1929
+    );
+
+    border-top: 2px solid var(--antique-gold);
+    overflow: hidden;
+}
+
+/* Golden Ornament */
+
+.footer-ornament {
+    color: #e8d2b6;
+    font-size: 25px;
+    letter-spacing: 9px;
+    margin-bottom: 18px;
+}
+
+/* Brand */
+
+.footer-brand {
+    font-family: var(--heading-font);
+    color: #f7efe3;
+    font-size: 48px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+/* Couple Names */
+
+.footer-couple {
+    color: #f7efe3;
+    font-family: var(--heading-font);
+    font-size: 22px;
+    line-height: 1.6;
+}
+
+.footer-couple span {
+    color: #e8d2b6;
+    padding: 0 8px;
+    font-size: 26px;
+}
+
+/* Divider */
+
+.footer-divider {
+    width: 110px;
+    height: 1px;
+    margin: 25px auto;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c99b70,
+        transparent
+    );
+}
+
+/* Date */
+
+.footer-date {
+    color: #e8d2b6;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+/* Blessing */
+
+.footer-blessing {
+    color: #f7efe3;
+    font-family: var(--body-font);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .site-footer {
+        padding: 50px 18px 40px;
+    }
+
+    .footer-brand {
+        font-size: 40px;
+    }
+
+    .footer-couple {
+        font-size: 19px;
+    }
+
+    .footer-blessing {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+}
+
+/* FORCE ROYAL BURGUNDY FOOTER */
+
+footer.site-footer {
+    background-color: #762c3d !important;
+
+    background-image: linear-gradient(
+        135deg,
+        #5d2030 0%,
+        #762c3d 50%,
+        #4b1929 100%
+    ) !important;
+
+    border-top: 2px solid #c99b70 !important;
+    width: 100%;
+    display: block;
+}
+
+/* =================================
+INDIVIDUAL FAMILY CARD DESIGNS
+================================= */
+
+/* 1. SPECIAL REQUEST — Floral Royal */
+
+.special-request {
+background:
+radial-gradient(circle at top left, rgba(217,183,173,0.22), transparent 35%),
+linear-gradient(135deg, #fffaf2, #f7efe3);
+}
+
+.special-request::after {
+content: "❀";
+color: var(--dusty-rose);
+font-size: 32px;
+}
+
+/* 2. PILLARS OF STRENGTH — Royal Gold */
+
+.pillars-strength {
+background:
+linear-gradient(135deg, #f5e8d5, #fffaf1, #f5e8d5);
+}
+
+.pillars-strength::after {
+content: "✥";
+color: var(--antique-gold);
+font-size: 30px;
+}
+
+/* 3. MATERNAL SIDE — Botanical Elegance */
+
+.maternal-side {
+background:
+radial-gradient(circle at bottom right, rgba(164,168,140,0.20), transparent 40%),
+linear-gradient(135deg, #faf1ed, #fffaf3);
+}
+
+.maternal-side::after {
+content: "❧";
+color: var(--sage);
+font-size: 34px;
+}
+
+/* 4. OUR CRAZY CREW — Celebration */
+
+.crazy-crew {
+background:
+radial-gradient(circle at top right, rgba(201,155,112,0.20), transparent 38%),
+linear-gradient(135deg, #fff8eb, #f5e8d5);
+}
+
+.crazy-crew::after {
+content: "✦";
+color: var(--antique-gold);
+font-size: 30px;
+}
+
+/* =================================
+FAMILY CARD ORNAMENTAL DIVIDERS
+================================= */
+
+.family-card h3 {
+position: relative;
+padding-bottom: 18px;
+margin-bottom: 22px;
+}
+
+.family-card h3::after {
+content: "✦ ───── ❖ ───── ✦";
+display: block;
+margin: 13px auto 0;
+
+color: var(--antique-gold);
+font-family: var(--body-font);
+font-size: 13px;
+letter-spacing: 2px;
+font-weight: 400;
+
+}
+
+/* Elegant Name Styling */
+
+.family-card p {
+letter-spacing: 0.3px;
+}
+
+/* Special Request */
+
+.special-request p {
+color: #76535a;
+}
+
+/* Pillars of Strength */
+
+.pillars-strength p {
+color: #725b42;
+}
+
+/* Maternal Side */
+
+.maternal-side p {
+color: #75645b;
+}
+
+/* Our Crazy Crew */
+
+.crazy-crew p {
+color: var(--burgundy);
+font-weight: 500;
+}
+
+/* =================================
+FAMILY SECTION — TYPOGRAPHY POLISH
+================================= */
+
+/* Card Heading */
+
+.family-card h3 {
+font-size: 32px;
+letter-spacing: 0.8px;
+line-height: 1.4;
+margin-top: 5px;
+}
+
+/* Family Names */
+
+.family-card p {
+font-size: 20px;
+line-height: 1.9;
+letter-spacing: 0.4px;
+margin: 8px 0;
+}
+
+/* Space Between Two Name Groups */
+
+.family-card p + p {
+margin-top: 12px;
+}
+
+/* Special Crew Styling */
+
+.crazy-crew p {
+line-height: 2;
+letter-spacing: 1px;
+}
+
+/* Mobile Typography */
+
+@media (max-width: 600px) {
+
+.family-card h3 {
+    font-size: 26px;
+}
+
+.family-card p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+}
+
+/* =================================
+FAMILY IMAGES — ROYAL FRAMES
+================================= */
+
+.family-image {
+display: block;
+width: 170px;
+height: 170px;
+
+object-fit: cover;
+object-position: center;
+
+margin: 0 auto 25px;
+
+border-radius: 50%;
+padding: 5px;
+
+border: 1px solid var(--antique-gold);
+
+background: var(--ivory);
+
+box-shadow:
+    0 5px 18px rgba(80, 40, 40, 0.12),
+    0 0 0 5px rgba(201, 155, 112, 0.10);
+
+transition: transform 0.4s ease;
+
+}
+
+/* Image Hover */
+
+.family-card:hover .family-image {
+transform: scale(1.04);
+}
+
+/* Mobile Image Size */
+
+@media (max-width: 600px) {
+
+.family-image {
+    width: 135px;
+    height: 135px;
+    margin-bottom: 20px;
+}
+
+}
+
+/* =================================
+FAMILY IMAGE GALLERY
+================================= */
+
+/* =================================
+FAMILY IMAGE GALLERY — VERTICAL
+================================= */
+
+.family-image-gallery {
+max-width: 720px;
+margin: 0 auto;
+
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 35px;
+
+}
+
+.family-image-gallery img {
+display: block;
+width: 100%;
+height: auto;
+
+object-fit: contain;
+
+border-radius: 4px;
+
+box-shadow: 0 12px 30px rgba(80, 40, 40, 0.10);
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .family-image-gallery {
+        width: 92%;
+        gap: 22px;
+    }
+}
+
+/* =================================
+   RSVP IMAGE DESIGN
+================================= */
+
+.rsvp-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    padding: 40px 20px;
+}
+
+.rsvp-image {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        0 12px 20px rgba(80, 40, 40, 0.12)
+    );
+
+    transition: transform 0.4s ease;
+}
+
+.rsvp-image:hover {
+    transform: translateY(-5px);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .rsvp-container {
+        padding: 25px 12px;
+    }
+
+    .rsvp-image {
+        max-width: 380px;
+    }
+
+}
+
+/* RSVP — Remove Old Box Styling */
+
+.rsvp-container {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 40px 20px;
+}
+
+.rsvp-image {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Remove RSVP Outer Borders */
+
+.rsvp-section {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent;
+}
+
+.rsvp-container {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.rsvp-image {
+    border: none !important;
+    outline: none !important;
+}
+
+/* Remove RSVP Decorative Elements */
+
+.rsvp-section::before,
+.rsvp-section::after,
+.rsvp-container::before,
+.rsvp-container::after {
+    content: none !important;
+    display: none !important;
+}
+
+.rsvp-card-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+}
+
+.rsvp-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Invisible clickable phone number area */
+
+.rsvp-call-link {
+    position: absolute;
+
+    left: 20%;
+    top: 68%;
+
+    width: 60%;
+    height: 7%;
+
+    z-index: 5;
+    cursor: pointer;
+}
+
+/* =================================
+ROYAL WEDDING FOOTER
+================================= */
+
+.site-footer {
+position: relative;
+text-align: center;
+
+padding: 75px 20px 55px;
+
+background: linear-gradient(
+    135deg,
+    #f4e6d8,
+    #fbf5ec,
+    #f1e1d4
+);
+
+border-top: 1px solid rgba(201, 155, 112, 0.45);
+
+}
+
+/* Decorative Ornament */
+
+.footer-ornament {
+color: var(--antique-gold);
+font-size: 27px;
+letter-spacing: 9px;
+margin-bottom: 15px;
+}
+
+/* Jeevee Brand */
+
+.footer-brand {
+font-family: "Great Vibes", cursive;
+font-size: 65px;
+font-weight: 400;
+color: var(--burgundy);
+margin: 5px 0 15px;
+}
+
+/* Couple Names */
+
+.footer-couple {
+font-family: var(--heading-font);
+font-size: 23px;
+color: #72534d;
+letter-spacing: 0.5px;
+}
+
+.footer-couple span {
+color: var(--antique-gold);
+padding: 0 8px;
+}
+
+/* Gold Divider */
+
+.footer-divider {
+width: 100px;
+height: 1px;
+margin: 25px auto;
+
+background: var(--antique-gold);
+
+}
+
+/* Wedding Date */
+
+.footer-date {
+font-family: var(--body-font);
+font-size: 17px;
+letter-spacing: 3px;
+color: var(--burgundy);
+}
+
+/* Blessing */
+
+.footer-blessing {
+font-family: var(--heading-font);
+font-size: 19px;
+font-style: italic;
+color: #89746b;
+margin-top: 18px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+.site-footer {
+    padding: 60px 18px 45px;
+}
+
+.footer-brand {
+    font-size: 54px;
+}
+
+.footer-couple {
+    font-size: 19px;
+}
+
+.footer-blessing {
+    font-size: 16px;
+}
+
+}
+
+.footer-brand {
+    font-family: "Great Vibes", cursive !important;
+    font-size: 68px;
+    font-weight: 400;
+    color: #762c3d;
+}
+
+.footer-couple {
+    color: #98766d !important;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.footer-couple span {
+    color: #c99b70 !important;
+}
+
+.footer-date {
+    color: #a17e68 !important;
+}
+
+.footer-blessing {
+    color: #a18a7d !important;
+}
+
+.footer-couple {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #98766d !important;
+    font-size: 24px;
+}
+
+.footer-date {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #a17e68 !important;
+}
+
+.footer-blessing {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #a18a7d !important;
+}
+
+/* =================================
+   FINAL GLOBAL RESPONSIVE POLISH
+================================= */
+
+@media (max-width: 768px) {
+
+    html {
+        overflow-x: hidden;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .family-image-gallery {
+        width: 92%;
+        max-width: 100%;
+    }
+
+    .rsvp-image {
+        max-width: 100%;
+    }
+
+    .site-footer {
+        padding: 55px 18px 40px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .section-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .footer-brand {
+        font-size: 52px;
+    }
+
+    .footer-couple {
+        font-size: 17px;
+    }
+
+}
+
+/* MOBILE NAVIGATION POLISH */
+
+@media (max-width: 768px) {
+
+    .site-nav {
+        width: 100%;
+        padding: 12px 15px;
+    }
+
+    .nav-inner {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-brand {
+        font-size: 38px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+}
+
+/* =================================
+   OPENING SCREEN — MOBILE POLISH
+================================= */
+
+@media (max-width: 768px) {
+
+    .opening-screen {
+        min-height: 100svh;
+        padding: 25px 15px;
+    }
+
+    .invitation-card {
+        width: 95%;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .envelope {
+        max-width: 100%;
+    }
+
+    .envelope-letter {
+        padding: 20px;
+    }
+
+    .open-button {
+        font-size: 14px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .opening-screen {
+        padding: 15px 10px;
+    }
+
+    .invitation-card {
+        width: 100%;
+    }
+
+}
+
+/* SAT SON — MATCH BEHRANA HEADING */
+
+.satson-card .function-card-content h3 {
+    font-family: var(--heading-font);
+    color: #fff5e9;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 6px rgba(40, 0, 15, 0.5);
+}
+
+@media (max-width: 600px) {
+    .satson-card .function-card-content h3 {
+        font-size: 22px;
+    }
+}
+
+/* =================================
+   JOURNEY — ROYAL PREMIUM DESIGN
+================================= */
+
+.journey-card {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 3 / 2;
+    margin: 40px auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--antique-gold);
+    border-radius: 8px;
+}
+
+/* Background */
+
+.journey-card .function-card-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.journey-card .function-card-background img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+/* Soft Ivory Text Background */
+
+.journey-card .function-card-background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(247, 239, 227, 0.97) 0%,
+        rgba(247, 239, 227, 0.90) 27%,
+        rgba(247, 239, 227, 0.65) 43%,
+        rgba(247, 239, 227, 0.05) 62%,
+        transparent 75%
+    );
+}
+
+/* Content */
+
+.journey-card .function-card-content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    padding: 20px 15px;
+    text-align: center;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Heading */
+
+.journey-card .function-card-content h3 {
+    max-width: 500px;
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    color: var(--burgundy);
+    margin: 0 0 14px;
+
+    text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+}
+
+/* Details */
+
+.journey-card .function-card-content p {
+    color: #762c3d;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 5px 0;
+
+    text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+}
+
+/* Location Button */
+
+.journey-card .function-card-content a {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+
+    display: inline-block;
+    white-space: nowrap;
+
+    background: linear-gradient(
+        135deg,
+        #f0d6ae,
+        #c99b70
+    );
+
+    color: #762c3d;
+    border: 1px solid #fff0d5;
+    border-radius: 30px;
+
+    padding: 9px 22px;
+    margin: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .journey-card .function-card-content {
+        padding: 12px 8px;
+    }
+
+    .journey-card .function-card-content h3 {
+        max-width: 320px;
+        font-size: 22px;
+        margin-bottom: 7px;
+    }
+
+    .journey-card .function-card-content p {
+        font-size: 13px;
+        margin: 3px 0;
+    }
+
+    .journey-card .function-card-content a {
+        bottom: 9px;
+        font-size: 12px;
+        padding: 7px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .journey-card {
+        height: 420px;
+        min-height: 420px;
+    }
+}
+
+/* JOURNEY — CENTER ALIGNMENT FIX */
+
+.journey-card .function-card-content {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    transform: none !important;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    text-align: center !important;
+    box-sizing: border-box;
+}
+
+.journey-card .function-card-content h3,
+.journey-card .function-card-content p {
+    width: 100%;
+    text-align: center !important;
+}
+
+/* JOURNEY — TEXT VISIBILITY FIX */
+
+.journey-card .function-card-content {
+    padding: 18px 12px !important;
+}
+
+.journey-card .function-card-content h3 {
+    color: #762c3d !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    text-shadow: none !important;
+    margin-bottom: 12px !important;
+}
+
+.journey-card .function-card-content p {
+    color: #762c3d !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    margin: 6px 0 !important;
+}
+
+@media (max-width: 600px) {
+    .journey-card .function-card-content h3 {
+        font-size: 22px !important;
+    }
+
+    .journey-card .function-card-content p {
+        font-size: 14px !important;
+    }
+}
+
+/* JOURNEY — FINAL TEXT CLARITY */
+
+.journey-card .function-card-content h3 {
+    color: #762c3d !important;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 2px 5px rgba(247, 239, 227, 0.95) !important;
+}
+
+.journey-card .function-card-content p {
+    color: #762c3d !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 5px rgba(247, 239, 227, 0.95) !important;
+}
+
+.journey-card .function-card-content a {
+    z-index: 5;
+}
+
+@media (max-width: 600px) {
+    .journey-card .function-card-content h3 {
+        font-size: 21px !important;
+    }
+
+    .journey-card .function-card-content p {
+        font-size: 14px !important;
+    }
+}
+
+/* JOURNEY — VENUE TEXT FIX */
+
+.journey-card .function-card-content p:last-of-type {
+    width: 100%;
+    max-width: 100%;
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word;
+    text-align: center !important;
+    margin: 6px auto !important;
+}
+
+@media (max-width: 600px) {
+    .journey-card .function-card-content p:last-of-type {
+        font-size: 13px !important;
+    }
+}
+
+/* JOURNEY — VENUE VISIBILITY FIX */
+.journey-card .function-card-content p:nth-of-type(3) {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    z-index: 5 !important;
+    width: 100% !important;
+    text-align: center !important;
+    color: #762c3d !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    white-space: normal !important;
+    line-height: 1.4 !important;
+}
+
+/* JOURNEY — GOLDEN VENUE BADGE */
+.journey-card .function-card-content p:nth-of-type(3) {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 95% !important;
+    background: linear-gradient(135deg, #f0d6ae, #c99b70) !important;
+    color: #762c3d !important;
+    padding: 8px 20px !important;
+    border: 1px solid #fff0d5 !important;
+    border-radius: 30px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    text-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+/* =========================================
+   JEEVEE WEDDING — FINAL ROYAL BACKGROUNDS
+========================================= */
+
+/* 1. COUPLE — Elegant Ivory & Champagne */
+.couple-section {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(217, 183, 173, 0.30),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #fbf5ed,
+            #f1e2d5,
+            #fbf5ed
+        ) !important;
+}
+
+/* 2. SAVE THE DATE — Blush & Dusty Rose */
+.save-date-section {
+    background:
+        radial-gradient(
+            ellipse at 85% 25%,
+            rgba(217, 183, 173, 0.38),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #f8e9e5,
+            #f5e5dc,
+            #f9f1e9
+        ) !important;
+}
+
+/* 3. FUNCTIONS — Ivory & Antique Gold */
+.functions-section {
+    background:
+        radial-gradient(
+            ellipse at 10% 50%,
+            rgba(201, 155, 112, 0.24),
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 90% 50%,
+            rgba(217, 183, 173, 0.25),
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #fbf6ed,
+            #f2e5d8,
+            #fbf6ed
+        ) !important;
+}
+
+/* 4. FAMILY — Warm Peach & Champagne */
+.family-section {
+    background:
+        radial-gradient(
+            ellipse at 85% 20%,
+            rgba(201, 155, 112, 0.25),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #f5e4d9,
+            #f9eee5,
+            #efdfd1
+        ) !important;
+}
+
+/* 5. RSVP — Soft Blush & Ivory */
+.rsvp-section {
+    background:
+        radial-gradient(
+            ellipse at 15% 80%,
+            rgba(217, 183, 173, 0.35),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #f9eee9,
+            #f5e9df,
+            #fbf5ed
+        ) !important;
+}
+
+/* FUNCTIONS — VISIBLE ROYAL PASTEL BACKGROUND */
+
+.functions-section {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            #e8c9c5 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            #e8d0ad 0%,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #f3dfd8,
+            #f8eee2,
+            #ead6c8
+        ) !important;
+}
+
+/* COUPLE — SOFT BLUSH & CHAMPAGNE */
+
+.couple-section {
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            #e8c9c5 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            #ead4b8 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #f5e5dc,
+            #fbf2e9,
+            #efddd2
+        ) !important;
+}
+
+/* SAVE THE DATE — DUSTY ROSE & BLUSH */
+
+.save-date-section {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #e5bdba 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 10% 85%,
+            #ead0b9 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #f1dcd7,
+            #f8eae3,
+            #f3e2d6
+        ) !important;
+}
+
+/* SAVE THE DATE — DUSTY ROSE & BLUSH */
+
+.save-date-section {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #e5bdba 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 10% 85%,
+            #ead0b9 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #f1dcd7,
+            #f8eae3,
+            #f3e2d6
+        ) !important;
+}
+
+/* FAMILY — WARM PEACH & CHAMPAGNE */
+
+.family-section {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            #e8c4b8 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            #e8c99f 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #f0ddd1,
+            #f8eee3,
+            #ead7c7
+        ) !important;
+}
+
+/* RSVP — BLUSH & ROYAL IVORY */
+
+.rsvp-section {
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            #e8c3c1 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            #e8d0ad 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            135deg,
+            #f2dfda,
+            #fbf1e8,
+            #eeded1
+        ) !important;
+}
+
+.couple-section::before,
+.save-date-section::before,
+.functions-section::before,
+.family-section::before,
+.rsvp-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.45) 1px,
+            transparent 1.5px
+        );
+
+    background-size: 35px 35px;
+    opacity: 0.22;
+}
+
+/* ROYAL GOLD SECTION DIVIDERS */
+
+.couple-section,
+.save-date-section,
+.functions-section,
+.family-section,
+.rsvp-section {
+    border-bottom: 1px solid rgba(201, 155, 112, 0.35);
+}
+
+.couple-section:last-child,
+.save-date-section:last-child,
+.functions-section:last-child,
+.family-section:last-child,
+.rsvp-section:last-child {
+    border-bottom: none;
+}
+
+.couple-section::after,
+.save-date-section::after,
+.functions-section::after,
+.family-section::after,
+.rsvp-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 180px;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle at top right,
+        rgba(201, 155, 112, 0.18),
+        transparent 70%
+    );
+
+    z-index: 0;
+}
+
+/* ROYAL FUNCTION ORNAMENTAL DIVIDER */
+
+.royal-function-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 340px;
+    margin: 35px auto 45px;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c99b70,
+        #a87952
+    );
+}
+
+.divider-line:last-child {
+    background: linear-gradient(
+        to left,
+        transparent,
+        #c99b70,
+        #a87952
+    );
+}
+
+.divider-flower {
+    color: #b88960;
+    font-size: 32px;
+    line-height: 1;
+    text-shadow: 0 2px 5px rgba(201, 155, 112, 0.25);
+}
+
+@media (max-width: 600px) {
+    .royal-function-divider {
+        max-width: 260px;
+        margin: 25px auto 35px;
+    }
+
+    .divider-flower {
+        font-size: 27px;
+    }
+}
+
+/* ROYAL FUNCTION CARD FRAME */
+
+.function-card {
+    border: 1px solid rgba(201, 155, 112, 0.75) !important;
+    box-shadow:
+        0 8px 25px rgba(118, 44, 61, 0.10),
+        inset 0 0 0 3px rgba(255, 245, 233, 0.35);
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.function-card:hover {
+    box-shadow:
+        0 14px 35px rgba(118, 44, 61, 0.18),
+        0 0 0 3px rgba(201, 155, 112, 0.18);
+    transform: translateY(-5px);
+}
+
+/* ROYAL CARD CORNER DETAILS */
+
+.function-card {
+    outline: 1px solid rgba(255, 240, 213, 0.75);
+    outline-offset: -6px;
+}
+
+.function-card-background {
+    overflow: hidden;
+}
+
+.function-card-background img {
+    transition: transform 0.7s ease;
+}
+
+.function-card:hover .function-card-background img {
+    transform: scale(1.035);
+}
+
+/* ROYAL WEDDING FUNCTIONS HEADING */
+
+.functions-section .section-title {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 18px;
+}
+
+.functions-section .section-title::after {
+    content: "";
+    position: absolute;
+    width: 85px;
+    height: 2px;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #c99b70,
+        #a87952,
+        #c99b70,
+        transparent
+    );
+}
+
+/* ROYAL FUNCTION CARD SPACING */
+
+.functions-container > .function-card {
+    margin-top: 45px;
+    margin-bottom: 45px;
+}
+
+@media (max-width: 600px) {
+    .functions-container > .function-card {
+        margin-top: 30px;
+        margin-bottom: 30px;
+    }
+}
+
+/* ROYAL FAMILY SECTION HEADING */
+
+.family-heading {
+    text-align: center;
+    margin: 0 auto 55px;
+    padding: 20px;
+}
+
+.family-heading p {
+    font-family: var(--body-font);
+    font-size: 15px;
+    letter-spacing: 4px;
+    color: #a87952;
+    margin-bottom: 12px;
+}
+
+.family-heading h2 {
+    font-family: var(--heading-font);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--burgundy);
+    margin: 0 0 12px;
+}
+
+.family-heading span {
+    display: inline-block;
+    color: #c99b70;
+    font-size: 32px;
+}
+
+@media (max-width: 600px) {
+    .family-heading h2 {
+        font-size: 30px;
+    }
+
+    .family-heading p {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+}
+
+/* ROYAL FAMILY IMAGE FRAMES */
+
+.family-image-gallery img {
+    border: 2px solid #c99b70;
+    border-radius: 8px;
+    padding: 5px;
+    background: #fbf5ed;
+
+    box-shadow:
+        0 8px 22px rgba(118, 44, 61, 0.12),
+        0 0 0 1px rgba(201, 155, 112, 0.15);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.family-image-gallery img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(118, 44, 61, 0.18);
+}
+
+@media (max-width: 600px) {
+    .family-image-gallery img {
+        padding: 3px;
+    }
+}
+
+/* FAMILY SECTION GOLDEN ORNAMENT */
+
+.family-container::after {
+    content: "✦  ❀  ✦";
+    display: block;
+    text-align: center;
+    color: #c99b70;
+    font-size: 25px;
+    letter-spacing: 12px;
+    margin: 55px auto 10px;
+    opacity: 0.85;
+}
+
+/* ROYAL RSVP INVITATION FRAME */
+
+.rsvp-card-wrapper {
+    position: relative;
+    padding: 10px;
+    border: 1px solid #c99b70;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #fbf5ed,
+        #ead4b8,
+        #fbf5ed
+    );
+
+    box-shadow:
+        0 12px 35px rgba(118, 44, 61, 0.14),
+        0 0 0 4px rgba(201, 155, 112, 0.12);
+}
+
+.rsvp-image {
+    display: block;
+    border-radius: 6px;
+}
+
+/* =================================
+   ROYAL WEDDING FOOTER
+================================= */
+
+.site-footer {
+    position: relative;
+    text-align: center;
+    padding: 75px 20px 55px;
+    background: linear-gradient(
+        135deg,
+        #762c3d,
+        #63303b,
+        #762c3d
+    ) !important;
+    border-top: 2px solid #c99b70;
+    box-shadow: 0 -8px 25px rgba(118, 44, 61, .10);
+}
+
+.footer-brand {
+    color: #f1d6ad !important;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, .18);
+}
+
+.footer-couple {
+    color: #fff3e5 !important;
+    letter-spacing: 2px;
+}
+
+.footer-blessing {
+    color: #ead2bd !important;
+    line-height: 1.8;
+}
+
+.site-footer::before {
+    content: "✦  ❀  ✦";
+    display: block;
+    color: #d6ad7e;
+    font-size: 25px;
+    letter-spacing: 10px;
+    margin-bottom: 22px;
+}
+
+/* FOOTER MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .site-footer {
+        padding: 55px 18px 40px;
+    }
+
+    .footer-brand {
+        font-size: 48px !important;
+    }
+
+    .footer-couple {
+        font-size: 17px !important;
+        letter-spacing: 1px;
+    }
+
+    .footer-blessing {
+        font-size: 14px !important;
+        line-height: 1.7;
+    }
+
+    .site-footer::before {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+}
+
+/* =================================
+   ROYAL FLORAL WEBSITE BACKGROUND
+================================= */
+
+body {
+    background-image: url("assets/images/royal-bg.png") !important;
+    background-position: center top;
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+    background-attachment: scroll;
+}
+
+/* Let the floral background show through */
+.couple-section,
+.save-date-section,
+.functions-section,
+.family-section,
+.rsvp-section {
+    background: rgba(247, 239, 227, 0.78) !important;
+}
+
+/* JOURNEY — MATCH OTHER FUNCTION CARDS */
+
+.journey-card {
+position: relative !important;
+height: 480px !important;
+min-height: 480px !important;
+aspect-ratio: auto !important;
+overflow: hidden !important;
+background: #f7efe3 !important;
+}
+
+.journey-card .function-card-background {
+position: absolute !important;
+inset: 0 !important;
+z-index: 0 !important;
+background: #f7efe3 !important;
+}
+
+.journey-card .function-card-background img {
+width: 100% !important;
+height: 100% !important;
+display: block !important;
+object-fit: contain !important;
+object-position: center center !important;
+}
+
+.journey-card .function-card-background::after {
+content: "" !important;
+position: absolute !important;
+inset: 0 !important;
+background: linear-gradient(
+to bottom,
+rgba(247,239,227,0.96) 0%,
+rgba(247,239,227,0.88) 24%,
+rgba(247,239,227,0.45) 43%,
+transparent 62%
+) !important;
+}
+
+.journey-card .function-card-content {
+position: absolute !important;
+top: 0 !important;
+left: 0 !important;
+right: 0 !important;
+bottom: auto !important;
+width: 100% !important;
+height: auto !important;
+padding: 18px 12px !important;
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+justify-content: flex-start !important;
+transform: none !important;
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+text-align: center !important;
+z-index: 3 !important;
+box-sizing: border-box !important;
+}
+
+.journey-card .function-card-content h3 {
+width: 100% !important;
+max-width: 500px !important;
+color: #762c3d !important;
+font-family: var(--heading-font) !important;
+font-size: 27px !important;
+font-weight: 700 !important;
+line-height: 1.25 !important;
+margin: 0 0 10px !important;
+text-align: center !important;
+}
+
+.journey-card .function-card-content p {
+width: 100% !important;
+color: #762c3d !important;
+font-size: 16px !important;
+font-weight: 700 !important;
+line-height: 1.4 !important;
+margin: 4px 0 !important;
+text-align: center !important;
+}
+
+.journey-card .function-card-content p:nth-of-type(3) {
+display: inline-block !important;
+width: fit-content !important;
+max-width: 95% !important;
+padding: 7px 16px !important;
+background: linear-gradient(135deg,#f0d6ae,#c99b70) !important;
+color: #762c3d !important;
+border: 1px solid #fff0d5 !important;
+border-radius: 30px !important;
+box-sizing: border-box !important;
+}
+
+.journey-card .function-card-content a {
+position: absolute !important;
+top: auto !important;
+bottom: -420px !important;
+left: 50% !important;
+transform: translateX(-50%) !important;
+display: inline-block !important;
+white-space: nowrap !important;
+background: linear-gradient(135deg,#f0d6ae,#c99b70) !important;
+color: #762c3d !important;
+border: 1px solid #fff0d5 !important;
+border-radius: 30px !important;
+padding: 8px 20px !important;
+z-index: 5 !important;
+}
+
+@media (max-width: 600px) {
+.journey-card {
+height: 420px !important;
+min-height: 420px !important;
+}
+
+.journey-card .function-card-content {
+    padding: 13px 9px !important;
+}
+
+.journey-card .function-card-content h3 {
+    font-size: 21px !important;
+}
+
+.journey-card .function-card-content p {
+    font-size: 13px !important;
+}
+
+.journey-card .function-card-content p:nth-of-type(3) {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+}
+
+.journey-card .function-card-content a {
+    bottom: -365px !important;
+    font-size: 12px !important;
+    padding: 7px 16px !important;
+}
+
+}
+
+/* =========================================
+JOURNEY — FINAL BURGUNDY VERTICAL DESIGN
+========================================= */
+
+.journey-card {
+position: relative !important;
+width: 100% !important;
+max-width: 650px !important;
+height: 380px !important;
+min-height: 380px !important;
+aspect-ratio: auto !important;
+margin: 25px auto !important;
+padding: 0 !important;
+overflow: hidden !important;
+border-radius: 8px !important;
+box-sizing: border-box !important;
+background: #f7efe3 !important;
+}
+
+.journey-card .function-card-background {
+position: absolute !important;
+inset: 0 !important;
+z-index: 0 !important;
+}
+
+.journey-card .function-card-background img {
+width: 100% !important;
+height: 100% !important;
+display: block !important;
+object-fit: contain !important;
+object-position: center !important;
+}
+
+.journey-card .function-card-background::after {
+content: "" !important;
+position: absolute !important;
+inset: 0 !important;
+background: linear-gradient(
+to bottom,
+transparent 35%,
+rgba(75, 18, 37, 0.12) 48%,
+rgba(75, 18, 37, 0.78) 72%,
+rgba(75, 18, 37, 0.97) 100%
+) !important;
+}
+
+.journey-card .function-card-content {
+position: absolute !important;
+inset: 0 !important;
+width: 100% !important;
+height: 100% !important;
+padding: 18px 16px 65px !important;
+display: flex !important;
+flex-direction: column !important;
+align-items: center !important;
+justify-content: flex-end !important;
+transform: none !important;
+background: transparent !important;
+border: none !important;
+box-shadow: none !important;
+text-align: center !important;
+box-sizing: border-box !important;
+z-index: 3 !important;
+}
+
+.journey-card .function-card-content h3 {
+color: #fff5e9 !important;
+font-family: var(--heading-font) !important;
+font-size: 25px !important;
+font-weight: 600 !important;
+line-height: 1.25 !important;
+margin: 0 0 8px !important;
+text-shadow: 0 2px 5px rgba(0,0,0,0.25) !important;
+}
+
+.journey-card .function-card-content p {
+color: #fff1df !important;
+font-family: var(--body-font) !important;
+font-size: 16px !important;
+font-weight: 600 !important;
+line-height: 1.4 !important;
+margin: 3px 0 !important;
+text-shadow: 0 1px 4px rgba(0,0,0,0.25) !important;
+}
+
+.journey-card .function-card-content p:nth-of-type(3) {
+display: inline-block !important;
+width: fit-content !important;
+max-width: 95% !important;
+padding: 6px 15px !important;
+margin: 6px 0 !important;
+background: linear-gradient(135deg, #f0d6ae, #c99b70) !important;
+color: #762c3d !important;
+border: 1px solid #fff0d5 !important;
+border-radius: 30px !important;
+text-shadow: none !important;
+box-sizing: border-box !important;
+}
+
+.journey-card .function-card-content a {
+position: absolute !important;
+left: 50% !important;
+bottom: 14px !important;
+transform: translateX(-50%) !important;
+display: inline-block !important;
+white-space: nowrap !important;
+margin: 0 !important;
+background: linear-gradient(135deg, #f0d6ae, #c99b70) !important;
+color: #762c3d !important;
+border: 1px solid #fff0d5 !important;
+border-radius: 30px !important;
+padding: 8px 20px !important;
+text-decoration: none !important;
+z-index: 5 !important;
+}
+
+@media (max-width: 600px) {
+.journey-card {
+width: 100% !important;
+max-width: 650px !important;
+height: 360px !important;
+min-height: 360px !important;
+}
+
+.journey-card .function-card-content {
+    padding: 12px 10px 58px !important;
+}
+
+.journey-card .function-card-content h3 {
+    font-size: 21px !important;
+}
+
+.journey-card .function-card-content p {
+    font-size: 13px !important;
+}
+
+.journey-card .function-card-content p:nth-of-type(3) {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+}
+
+.journey-card .function-card-content a {
+    bottom: 10px !important;
+    font-size: 12px !important;
+    padding: 7px 16px !important;
+}
+
+}
+
+/* =====================================
+   JOURNEY CARD — FINAL SIZE FIX
+===================================== */
+
+.journey-card {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 25px auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 8px !important;
+    box-sizing: border-box !important;
+    background: #f7efe3 !important;
+}
+
+.journey-card .function-card-background {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+}
+
+.journey-card .function-card-background img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+.journey-card .function-card-background::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(
+        to bottom,
+        transparent 35%,
+        rgba(75, 18, 37, 0.12) 48%,
+        rgba(75, 18, 37, 0.78) 72%,
+        rgba(75, 18, 37, 0.97) 100%
+    ) !important;
+}
+
+.journey-card .function-card-content {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 18px 16px 65px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    transform: none !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    z-index: 3 !important;
+}
+
+.journey-card .function-card-content h3 {
+    color: #fff5e9 !important;
+    font-family: var(--heading-font) !important;
+    font-size: 25px !important;
+    margin: 0 0 8px !important;
+}
+
+.journey-card .function-card-content p {
+    color: #fff1df !important;
+    font-family: var(--body-font) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin: 3px 0 !important;
+}
+
+.journey-card .function-card-content p:nth-of-type(3) {
+    display: inline-block !important;
+    width: fit-content !important;
+    max-width: 95% !important;
+    padding: 6px 15px !important;
+    margin: 6px 0 !important;
+    background: linear-gradient(135deg, #f0d6ae, #c99b70) !important;
+    color: #762c3d !important;
+    border-radius: 30px !important;
+}
+
+.journey-card .function-card-content a {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 14px !important;
+    transform: translateX(-50%) !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+    background: linear-gradient(135deg, #f0d6ae, #c99b70) !important;
+    color: #762c3d !important;
+    border: 1px solid #fff0d5 !important;
+    border-radius: 30px !important;
+    padding: 8px 20px !important;
+    text-decoration: none !important;
+    z-index: 5 !important;
+}
+
+@media (max-width: 600px) {
+    .journey-card {
+        aspect-ratio: 1 / 1 !important;
+    }
+
+    .journey-card .function-card-content {
+        padding: 12px 10px 58px !important;
+    }
+
+    .journey-card .function-card-content h3 {
+        font-size: 21px !important;
+    }
+
+    .journey-card .function-card-content p {
+        font-size: 13px !important;
+    }
+
+    .journey-card .function-card-content p:nth-of-type(3) {
+        font-size: 12px !important;
+        padding: 6px 12px !important;
+    }
+
+    .journey-card .function-card-content a {
+        bottom: 10px !important;
+        font-size: 12px !important;
+        padding: 7px 16px !important;
+    }
+}
+
+/* JOURNEY CARD — COMPACT SIZE */
+
+.journey-card {
+    width: 100% !important;
+    max-width: 450px !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 25px auto !important;
+}
+
+@media (max-width: 600px) {
+    .journey-card {
+        max-width: 320px !important;
+    }
+}
+
+/* Lock invitation until Open Invitation is clicked */
+
+body.invitation-locked {
+    overflow: hidden !important;
+    height: 100vh !important;
+}
+
+/* NAVBAR — JV LOGO */
+
+.nav-brand {
+    display: flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+}
+
+.nav-logo {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Mobile Logo */
+
+@media (max-width: 600px) {
+    .nav-logo {
+        width: 50px;
+        height: 45px;
+    }
+}
+
+/* JV LOGO — INCREASE SIZE */
+
+.nav-logo {
+    width: 90px !important;
+    height: 75px !important;
+    object-fit: contain !important;
+}
+
+@media (max-width: 600px) {
+    .nav-logo {
+        width: 70px !important;
+        height: 60px !important;
+    }
+}
+.nav-logo {
+    width: 110px !important;
+    height: 90px !important;
+}
+
+@media (max-width: 600px) {
+    .nav-logo {
+        width: 85px !important;
+        height: 70px !important;
+    }
+}
+
+.scratch-reveal-button {
+    display: none;
+    margin: 15px auto 0;
+    padding: 12px 28px;
+    background: #762c3d;
+    color: #fff8ed;
+    border: 1px solid #c99b70;
+    border-radius: 30px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(118, 44, 61, 0.2);
+    transition: 0.3s ease;
+}
+
+.scratch-reveal-button:hover {
+    background: #c99b70;
+    color: #762c3d;
+}
+
+/* Pallav & Sat Son — Match Behrana Design */
+
+.satson-card .function-card-content {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.satson-card .function-card-content {
+    bottom: 1% !important;
+    top: auto !important;
+    padding-bottom: 10px !important;
+}
+
+/* JOURNEY CARD — MATCH OTHER FUNCTION CARDS */
+
+.journey-card {
+    width: 100% !important;
+    max-width: 460px !important;
+    aspect-ratio: 2 / 3 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 40px auto !important;
+}
+
+@media (max-width: 600px) {
+    .journey-card {
+        max-width: 390px !important;
+    }
+}
+
+/* Remove Journey Extra Icon */
+
+.journey-card .function-card-content h3::before {
+    display: none !important;
+    content: none !important;
+}
+
+/* Journey Hotel Name — Match Other Details */
+
+.journey-card .function-card-content p {
+    color: #fff1df !important;
+    text-shadow: 0 1px 5px rgba(40, 0, 15, 0.5);
+}
+.journey-card .function-card-content p:nth-of-type(3) {
+    color: #fff1df !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-shadow: 0 1px 5px rgba(40, 0, 15, 0.5) !important;
+}
+
+@media (max-width: 600px) {
+    .footer-brand {
+        font-size: 42px !important;
+        white-space: nowrap !important;
+        width: 100% !important;
+        text-align: center !important;
+        letter-spacing: 0 !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .envelope {
+        margin-top: 40px !important;
+    }
+}
